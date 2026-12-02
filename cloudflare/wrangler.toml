@@ -1,0 +1,10 @@
+name = "davidfries-b2-edge"
+main = "worker.js"
+compatibility_date = "2026-09-01"
+
+routes = [
+  { pattern = "davidfries.dev/*", zone_name = "davidfries.dev" }
+]
+
+[vars]
+B2_ORIGIN = "https://f001.backblazeb2.com/file/davidfries"

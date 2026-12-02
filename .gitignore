@@ -1,1 +1,10 @@
-public/
+node_modules/
+/dist
+/.ssr-dist
+/src/generated
+cloudflare/.wrangler/
+.env
+.env.*
+!.env.example
+.DS_Store
+*.local

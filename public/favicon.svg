@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="14" fill="#070b11" />
+  <rect x="2" y="2" width="60" height="60" rx="12" stroke="#22d3ee" stroke-opacity="0.35" stroke-width="1.5" />
+  <polygon points="32,7 57,32 32,57 7,32" stroke="#22d3ee" stroke-opacity="0.28" stroke-width="1.2" fill="none" />
+  <circle cx="32" cy="7" r="2" fill="#22d3ee" />
+  <circle cx="57" cy="32" r="2" fill="#f59e0b" />
+  <circle cx="32" cy="57" r="2" fill="#34d399" />
+  <circle cx="7" cy="32" r="2" fill="#22d3ee" />
+  <text x="32" y="38" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="20" font-weight="700" fill="#ebf2fc" letter-spacing="-1">DF</text>
+</svg>

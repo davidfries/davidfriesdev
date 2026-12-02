@@ -1,0 +1,924 @@
+person:
+  name: "David Fries"
+  preferredName: "DJ"
+  handle: "davidfries"
+  title: "Senior DevOps & Systems Engineer"
+  location: "Colorado, USA"
+  coordinates: "39.7392° N, 104.9903° W"
+  elevationNote: "Rocky Mountain Front Range"
+  baseUrl: "https://davidfries.dev"
+  language: "en-US"
+  email: "dfries4+web@gmail.com"
+  github: "https://github.com/davidfries"
+  linkedin: "https://www.linkedin.com/in/david-fries-00520262/"
+  consultingUrl: "https://friesconsulting.services"
+  consultingName: "Fries Consulting Services, LLC"
+  resumePath: "/resume.pdf"
+  heroImage: "/images/hero.JPG"
+  portraitImage: "/images/me.jpg"
+  tagline: "Engineering AWS deployment platforms, WebGL + WASM 3D weather graphics, and resilient cloud systems."
+  subtitle: "Over a decade spanning AWS infrastructure, Pulumi self-service deployment platforms, WebGL + WebAssembly live broadcast & 3D weather visualization, bare-metal Kubernetes, and real-time observability."
+  description: "Personal engineering portfolio, AWS infrastructure blueprint, and real-data 3D weather WebGL lab of David (DJ) Fries — Senior DevOps & Systems Engineer in Colorado."
+  bio:
+    - "My name is David Fries and I go by DJ. I live in Colorado and build across cloud engineering (AWS, GCP, Azure, and DigitalOcean), self-service deployment platforms, Kubernetes (bare-metal and managed), and GPU-accelerated weather visualization."
+    - "At MyRadar, I have primarily engineered our self-service AWS deployment platform with Pulumi Automation APIs and built our Studio product end-to-end for live stream/broadcast and 3D weather visualization across live radar feeds and weather models using WebGL and WebAssembly (WASM)."
+    - "Previously, I helped support 10-billion-request/month distributed retail edge infrastructure at 99.99995% SLA, built bare-metal Kubernetes over Mellanox/FRR BGP clusters, and operated 24/7 AWS SRE workloads. Outside of work I enjoy the Colorado outdoors with my wife and interactive 3D graphics experiments."
+
+stats:
+  - label: "Engineering Tenure"
+    value: "11+ yrs"
+    detail: "2015 – Present · Cloud, Graphics & Systems"
+  - label: "3D Studio & Platform"
+    value: "WebGL + WASM"
+    detail: "Live Broadcast · 3D Weather & Pulumi PaaS"
+  - label: "Distributed Scale"
+    value: "~10B / mo"
+    detail: "99.99995% SLA Edge Production"
+  - label: "Cloud Credentials"
+    value: "3× AWS"
+    detail: "Solutions Architect · Developer · SysOps"
+
+disciplines:
+  - id: "cloud-iac"
+    label: "Cloud & Deployment PaaS"
+    shortLabel: "AWS & Pulumi"
+    score: 97
+    summary: "Self-service AWS deployment platforms using Pulumi Automation APIs, dynamic resource providers, ECS Fargate, EC2, and consolidated Terraform modules."
+    tags: ["AWS", "Pulumi Automation", "Terraform", "ECS Fargate", "EC2"]
+  - id: "k8s-baremetal"
+    label: "K8s & Bare-Metal"
+    shortLabel: "K8s & Metal"
+    score: 94
+    summary: "High-performance bare-metal Kubernetes, EKS/GKE, Proxmox VE + Ceph private clouds, Flatcar Linux, Systemd, and GoWatchdog reliability."
+    tags: ["Kubernetes", "EKS", "Flatcar Linux", "Proxmox VE", "Ceph"]
+  - id: "sdn-networking"
+    label: "SDN & Networking"
+    shortLabel: "SDN & BGP"
+    score: 92
+    summary: "Software-defined networking on white-box Mellanox (Nvidia) switches, containerized FRR, automated BGP templating, Envoy proxies, and Megaport."
+    tags: ["FRR", "BGP", "Mellanox", "Envoy", "Megaport", "VLANs"]
+  - id: "observability"
+    label: "WebGL, WASM & Telemetry"
+    shortLabel: "3D & Observability"
+    score: 96
+    summary: "End-to-end WebGL + WebAssembly (WASM) 3D weather & live broadcast visualization alongside Grafana Cloud/OSS, Loki, Prometheus, Thanos, and CloudWatch."
+    tags: ["WebGL2 / GLSL", "WebAssembly (WASM)", "Grafana Cloud", "Loki", "Prometheus"]
+  - id: "backend-apis"
+    label: "Backend & Data APIs"
+    shortLabel: "Backend APIs"
+    score: 91
+    summary: "Type-safe APIs and distributed pipelines for live radar imaging, weather model ingest/analysis, Fortune 500 webhooks, and SaaS control planes."
+    tags: ["TypeScript", "Python", "Go", "Express / Zodios", "EdgeDB"]
+  - id: "systems-automation"
+    label: "Systems & CI/CD"
+    shortLabel: "CI/CD & Ops"
+    score: 94
+    summary: "GitHub Actions OIDC and GitLab CI/CD delivery pipelines, automated dashboard promotion, hybrid AD/Linux ops, and bespoke ERP/SaaS synchronization."
+    tags: ["GitHub Actions", "GitLab CI/CD", "Docker", "Linux", "PowerShell"]
+
+experience:
+  - id: "myradar"
+    job: "Senior DevOps Engineer"
+    company: "MyRadar"
+    companyUrl: "https://myradar.com"
+    date: "February 2024 – Present"
+    startYear: 2024
+    startMonth: 2
+    endYear: null
+    endMonth: null
+    headlineMetric: "Deployment Platform & WebGL/WASM 3D Studio"
+    summary: "Built our self-service AWS deployment platform with Pulumi Automation APIs and created our Studio product from the ground up for live stream/broadcast and real-time 3D weather visualization (live feeds and numerical weather models) using WebGL and WASM."
+    disciplines: ["cloud-iac", "observability", "backend-apis", "systems-automation"]
+    highlights:
+      - "Completely built our Studio product for live stream/broadcast production and real-time 3D weather visualization of both live feeds and forecast models powered by WebGL and WebAssembly (WASM)."
+      - "Architected and operated our self-service deployment platform using Pulumi Automation APIs to streamline developer provisioning and deployments across AWS."
+      - "Transitioned enterprise sales team from bare metal deployments to cloud-native AWS infrastructure."
+      - "Heavily utilized AWS ECS Fargate and EC2 deployments for I/O-heavy backend APIs, broadcast feeds, radar imaging, and weather model download/analysis."
+      - "Designed and delivered a high-throughput webhook platform used by Fortune 500 enterprise customers."
+      - "Implemented centralized visualization and alerting across all services using Grafana Cloud, Loki, AWS CloudWatch, and Prometheus."
+      - "Created GitHub Actions OIDC CI/CD pipelines for container builds, WASM/WebGL asset bundling, and automated deployments."
+    stack: ["AWS ECS Fargate", "EC2", "Pulumi Automation API", "WebGL", "WebAssembly (WASM)", "TypeScript", "Python", "Grafana Cloud", "Loki", "Prometheus", "GitHub Actions"]
+
+  - id: "homedepot"
+    job: "Senior Systems Engineer"
+    company: "The Home Depot (Contract)"
+    companyUrl: "https://thehomedepot.com"
+    date: "November 2023 – January 2024"
+    startYear: 2023
+    startMonth: 11
+    endYear: 2024
+    endMonth: 1
+    headlineMetric: "~10B requests/mo · 99.99995% SLA"
+    summary: "Consolidated Terraform modules, automated Grafana dashboard lifecycle promotion, and engineered low-level Flatcar Linux / FRR reliability on ultra-high-availability edge systems."
+    disciplines: ["cloud-iac", "k8s-baremetal", "sdn-networking", "observability"]
+    highlights:
+      - "Re-factored Terraform modules through consolidation and grouped repository patterns."
+      - "Helped support a distributed system handling ~10 billion requests a month at a 99.99995% SLA."
+      - "Worked across Kubernetes, Envoy, Grafana (OSS and Cloud), Prometheus, and GCP."
+      - "Developed custom Python scripts and GitHub Actions for validating, promoting, and deploying Grafana dashboards across dev, non-prod, and prod lifecycles."
+      - "Partnered with fellow engineers to troubleshoot Systemd, Flatcar Linux, FRR, and GoWatchdog."
+    stack: ["GCP", "Kubernetes", "Envoy", "Terraform", "Flatcar Linux", "FRR", "GoWatchdog", "Grafana", "Prometheus", "Python"]
+
+  - id: "stateless"
+    job: "DevOps Engineer"
+    company: "Stateless"
+    companyUrl: "https://stateless.net"
+    date: "July 2022 – October 2023"
+    startYear: 2022
+    startMonth: 7
+    endYear: 2023
+    endMonth: 10
+    headlineMetric: "Bare-Metal SDN & Multi-Cloud Pulumi"
+    summary: "Built dynamic Pulumi providers and custom deployment platforms across AWS/GCP/Azure, TypeScript/EdgeDB SaaS APIs, and bare-metal K8s clusters on Mellanox switches with containerized FRR/BGP."
+    disciplines: ["cloud-iac", "k8s-baremetal", "sdn-networking", "observability", "backend-apis", "systems-automation"]
+    highlights:
+      - "Worked extensively with Pulumi, TypeScript, and all major cloud providers (Azure, GCP, and AWS)."
+      - "Built a custom deployment platform with Pulumi IaC, writing dynamic resource providers for bespoke APIs and reusable infrastructure components."
+      - "Helped maintain a custom fork of the Megaport Terraform Module."
+      - "Contributed to novel software-defined networking products centered around cloud networking and datacenter connectivity."
+      - "Implemented the REST API for our SaaS offering in TypeScript, Express (Zodios), and EdgeDB, generating and shipping the frontend API client via GitLab CI/CD."
+      - "Created complex GitLab CI/CD pipelines for software deployments, container builds, and main product stacks."
+      - "Implemented a distributed observability stack using Grafana, Thanos, and Loki."
+      - "Maintained managed-Kubernetes SaaS deployments and troubleshooted high-performance bare-metal Kubernetes clusters featuring white-box Mellanox (Nvidia) switches, containerized FRR, and automated BGP config templating."
+    stack: ["Pulumi", "TypeScript", "AWS", "GCP", "Azure", "Kubernetes", "Mellanox", "FRR / BGP", "Express (Zodios)", "EdgeDB", "Thanos", "Loki", "GitLab CI/CD"]
+
+  - id: "bluesentry"
+    job: "Site Reliability Engineer"
+    company: "Blue Sentry Cloud"
+    companyUrl: "https://bluesentry.cloud"
+    date: "November 2021 – July 2022"
+    startYear: 2021
+    startMonth: 11
+    endYear: 2022
+    endMonth: 7
+    headlineMetric: "15-minute SLA Incident Response"
+    summary: "Delivered 15-minute SLA incident response, Terraform infrastructure automation, and AWS/EKS + bare-metal Kubernetes cloud transformations across diverse client environments."
+    disciplines: ["cloud-iac", "k8s-baremetal", "systems-automation"]
+    highlights:
+      - "Worked with a remote team providing incident response, service request resolution, and cloud transformation projects."
+      - "Maintained 15-minute SLA response times while on-call."
+      - "Used Terraform heavily to provision and modify multi-environment client infrastructure."
+      - "Delivered automation tasks, architecture recommendations, security best practices, and technical documentation."
+      - "Maintained client Kubernetes infrastructure across both bare-metal and Amazon EKS."
+      - "Operated core AWS services including EC2, RDS, EKS, S3, Lambda, ASGs, LBs, QuickSight, IAM, CloudFront, Route53, VPC Peering, and Step Functions."
+    stack: ["AWS", "Terraform", "EKS", "Bare-Metal K8s", "Lambda", "RDS", "CloudFront", "Route53", "IAM"]
+
+  - id: "greenfiber"
+    job: "Cloud Network Administrator"
+    company: "US Greenfiber"
+    companyUrl: "https://greenfiber.com"
+    date: "May 2015 – November 2021"
+    startYear: 2015
+    startMonth: 5
+    endYear: 2021
+    endMonth: 11
+    headlineMetric: "6.5 Years Hybrid Infra & Software"
+    summary: "Built Python/Flask + Vue.js reporting dashboards, ERP-to-SaaS API integrations, and GitLab-to-Kubernetes pipelines while modernizing multi-site Windows/Linux, SQL, and Citrix infrastructure."
+    disciplines: ["backend-apis", "systems-automation", "k8s-baremetal", "sdn-networking"]
+    highlights:
+      - "Developed custom Python API integrations synchronizing accounting ERP systems with critical SaaS platforms via SQL and custom modules."
+      - "Built GitLab CI/CD pipelines deploying containerized microservices to Kubernetes."
+      - "Implemented custom operational reporting dashboards with Python (Flask), Vue.js, and SQL."
+      - "Automated employee onboarding/offboarding and paperless accounting batch audits in Python and PowerShell."
+      - "Administered hybrid infrastructure across Ubuntu Server, Docker, Kubernetes, Windows Server (2008 R2–2019), MSSQL (2008–2016), Active Directory (20+ yr environment), and Citrix Cloud / XenApp 7.x."
+    stack: ["Python", "Flask", "Vue.js", "MSSQL", "PowerShell", "Docker", "Kubernetes", "Ubuntu Server", "Active Directory", "GitLab CI/CD"]
+
+awsBlueprint:
+  title: "AWS Multi-AZ Production & Pulumi Deployment Platform"
+  subtitle: "Reference Architecture · VPC 10.0.0.0/16 · us-east-1a / us-east-1b"
+  region: "us-east-1 (N. Virginia)"
+  vpcCidr: "10.0.0.0/16"
+  azLabels: ["us-east-1a", "us-east-1b"]
+  summary: "High-detail AWS production architecture uniting Route 53, CloudFront + WAF, Multi-AZ ALB, isolated Public/App/Data subnets across us-east-1a and us-east-1b, ECS Fargate + EC2 I/O compute, Lambda/Step Functions, Multi-AZ RDS, S3/SQS, Pulumi Automation API self-service deployment pipelines, and Grafana Cloud/Loki/Prometheus observability."
+  nodes:
+    - id: "r53"
+      name: "Route 53 Hosted Zone & Health Checks"
+      shortLabel: "Route 53 DNS"
+      service: "Amazon Route 53 + ACM"
+      plane: "edge"
+      zone: "global"
+      cidrOrScope: "Global DNS · ACM TLS 1.3"
+      x: 40
+      y: 58
+      w: 235
+      h: 64
+      summary: "Authoritative DNS routing for broadcast Studio, radar tile APIs, and enterprise webhooks with active target health checks and automated ACM TLS renewal."
+      iamAndNet: "DNSSEC-signed hosted zone with ALIAS records pointing to CloudFront distributions and weighted failover policies for multi-region DR."
+      scalingAndFailover: "Sub-30s health-check TTL updates shift traffic away from degraded ingress targets automatically."
+      metrics: ["<12 ms DNS lookup", "30s health probes", "ACM auto-renew"]
+      iacSnippet: |
+        new aws.route53.Record("studio-alias", {
+          zoneId: hostedZone.zoneId,
+          name: "studio.example.internal",
+          type: "A",
+          aliases: [{ name: cdn.domainName, zoneId: cdn.hostedZoneId, evaluateTargetHealth: true }],
+        });
+
+    - id: "cloudfront"
+      name: "CloudFront CDN + AWS WAF v2"
+      shortLabel: "CloudFront + WAF"
+      service: "Amazon CloudFront + WAF v2"
+      plane: "edge"
+      zone: "global"
+      cidrOrScope: "Edge PoPs · Origin Shield"
+      x: 300
+      y: 58
+      w: 238
+      h: 64
+      summary: "Terminates TLS at edge PoPs, caches WebGL/WASM Studio bundles and immutable radar tiles, and proxies API requests into the VPC ALB behind WAF rules."
+      iamAndNet: "Managed AWS WAF v2 ACLs (rate limiting, OWASP core rules) plus custom X-Origin-Verify header enforced by ALB listener rules."
+      scalingAndFailover: "Origin Shield collapses concurrent severe-weather radar spikes before requests ever touch ECS Fargate or S3."
+      metrics: ["94%+ cache hit", "TLS 1.3 · HTTP/3", "Origin Shield"]
+      iacSnippet: |
+        new aws.cloudfront.Distribution("edge-cdn", {
+          enabled: true,
+          webAclId: wafAcl.arn,
+          origins: [{ domainName: alb.dnsName, originId: "vpc-alb" }],
+        });
+
+    - id: "gha-oidc"
+      name: "GitHub Actions OIDC CI/CD"
+      shortLabel: "GitHub Actions"
+      service: "GitHub Actions · OIDC"
+      plane: "platform"
+      zone: "control"
+      cidrOrScope: "Ephemeral OIDC JWT"
+      x: 590
+      y: 58
+      w: 166
+      h: 64
+      summary: "Builds TypeScript services, Rust/C++ WASM weather codecs, and multi-arch Docker images, running typecheck + integration suites on every PR."
+      iamAndNet: "Exchanges short-lived GitHub OIDC JWTs via AWS STS AssumeRoleWithWebIdentity scoped strictly to repo + branch claims."
+      scalingAndFailover: "Parallel build matrices gate image digest push to ECR and trigger Pulumi Automation previews before merge."
+      metrics: ["Zero long-lived keys", "Immutable SHA tags", "WASM + OCI builds"]
+      iacSnippet: |
+        new aws.iam.Role("gha-deploy-role", {
+          assumeRolePolicy: oidcTrustPolicy("repo:org/*:ref:refs/heads/main"),
+        });
+
+    - id: "pulumi-platform"
+      name: "Pulumi Automation API Portal"
+      shortLabel: "Pulumi Self-Service"
+      service: "Pulumi Automation API (TS)"
+      plane: "platform"
+      zone: "control"
+      cidrOrScope: "S3 + KMS Stack State"
+      x: 772
+      y: 58
+      w: 178
+      h: 64
+      summary: "Self-service internal developer platform orchestrating stack previews, ephemeral PR environments, and zero-downtime production rollouts programmatically."
+      iamAndNet: "Encrypted stack state backed by S3 + KMS CMK; enforces tagged cost-center metadata and standard VPC/SG guardrails automatically."
+      scalingAndFailover: "Idempotent stack convergence cleanly rolls back unhealthy ECS deployments on CloudWatch alarm breach."
+      metrics: ["0-ticket provisioning", "Drift-checked IaC", "Policy-guarded"]
+      iacSnippet: |
+        const stack = await LocalWorkspace.createOrSelectStack({
+          stackName: `prod-${serviceName}`,
+          program: () => deployServiceStack(spec),
+        });
+        await stack.up({ onOutput: streamToPortal });
+
+    - id: "ecr-iam"
+      name: "Amazon ECR + IAM / Secrets Manager"
+      shortLabel: "ECR · IAM · Secrets"
+      service: "ECR + IAM + Secrets"
+      plane: "platform"
+      zone: "control"
+      cidrOrScope: "PrivateLink · KMS"
+      x: 966
+      y: 58
+      w: 154
+      h: 64
+      summary: "Immutable private container registry with scan-on-push CVE checks, least-privilege ECS Task Roles, and automated Secrets Manager rotation."
+      iamAndNet: "Containers pull images via PrivateLink ECR Interface Endpoints without routing image layers across public NAT Gateways."
+      scalingAndFailover: "Cross-account & lifecycle policies retain verified rollback digests for instant incident recovery."
+      metrics: ["Scan-on-push CVEs", "PrivateLink pulls", "Auto-rotated secrets"]
+      iacSnippet: |
+        new aws.ecr.Repository("studio-api", {
+          imageTagMutability: "IMMUTABLE",
+          imageScanningConfiguration: { scanOnPush: true },
+        });
+
+    - id: "nat-a"
+      name: "NAT Gateway + Public Subnet (AZ-a)"
+      shortLabel: "NAT Gateway A"
+      service: "AWS NAT Gateway"
+      plane: "edge"
+      zone: "public-a"
+      cidrOrScope: "10.0.1.0/24 · us-east-1a"
+      azAffected: "a"
+      x: 56
+      y: 232
+      w: 210
+      h: 58
+      summary: "Provides outbound internet egress for AZ-a private webhook dispatchers and upstream weather feed ingest using a dedicated Elastic IP."
+      iamAndNet: "Private AZ-a route tables default 0.0.0.0/0 -> nat-a while S3 traffic bypasses NAT via Gateway Endpoint to cut data transfer fees."
+      scalingAndFailover: "Per-AZ isolation ensures an AZ-a NAT outage never degrades AZ-b outbound webhook delivery."
+      metrics: ["Up to 100 Gbps", "Static Allowlist EIP", "AZ-local routing"]
+      iacSnippet: |
+        new aws.ec2.NatGateway("nat-a", {
+          allocationId: eipA.id,
+          subnetId: publicSubnetA.id,
+        });
+
+    - id: "alb-multi-az"
+      name: "Multi-AZ Application Load Balancer"
+      shortLabel: "Multi-AZ ALB (WAF Verified)"
+      service: "AWS Application Load Balancer"
+      plane: "edge"
+      zone: "global"
+      cidrOrScope: "10.0.1.0/24 + 10.0.2.0/24 · HTTP/2 + gRPC"
+      x: 440
+      y: 232
+      w: 280
+      h: 58
+      summary: "Layer-7 ingress across both Public Subnets routing WebGL Studio control APIs, radar tile requests, and webhook management endpoints to healthy ECS targets."
+      iamAndNet: "Security Group accepts TLS only from CloudFront managed prefix lists + verifies X-Origin-Verify token before forwarding to private app subnets."
+      scalingAndFailover: "Cross-zone load balancing drains failing AZ-a target groups automatically within 2 failed health probes (<10s)."
+      metrics: ["HTTP/2 + WebSockets", "Target-group draining", "Access logs -> S3"]
+      iacSnippet: |
+        new aws.lb.LoadBalancer("prod-alb", {
+          loadBalancerType: "application",
+          subnets: [publicSubnetA.id, publicSubnetB.id],
+          securityGroups: [albCloudFrontOnlySg.id],
+        });
+
+    - id: "nat-b"
+      name: "NAT Gateway + Public Subnet (AZ-b)"
+      shortLabel: "NAT Gateway B"
+      service: "AWS NAT Gateway"
+      plane: "edge"
+      zone: "public-b"
+      cidrOrScope: "10.0.2.0/24 · us-east-1b"
+      azAffected: "b"
+      x: 894
+      y: 232
+      w: 210
+      h: 58
+      summary: "Independent outbound NAT Gateway serving us-east-1b private workloads with zero cross-AZ hairpins or shared failure domain with AZ-a."
+      iamAndNet: "Dedicated Elastic IP whitelisted by enterprise partners alongside AZ-a's EIP for resilient signed webhook egress."
+      scalingAndFailover: "Absorbs AZ-b scaled-out webhook & weather feed bursts seamlessly if AZ-a is cordoned."
+      metrics: ["Zero cross-AZ NAT", "Enterprise EIP peer", "Full AZ-b autonomy"]
+      iacSnippet: |
+        new aws.ec2.NatGateway("nat-b", {
+          allocationId: eipB.id,
+          subnetId: publicSubnetB.id,
+        });
+
+    - id: "ecs-studio"
+      name: "ECS Fargate: Broadcast & 3D Studio"
+      shortLabel: "ECS: 3D Broadcast Studio"
+      service: "Amazon ECS Fargate"
+      plane: "vpc-compute"
+      zone: "app-a"
+      cidrOrScope: "10.0.11.0/24 · Private Subnet · awsvpc"
+      azAffected: "a"
+      x: 60
+      y: 342
+      w: 232
+      h: 54
+      summary: "Serves low-latency Studio session state, live broadcast scene sync, WebGL/WASM binary streams, and real-time weather feed manifests."
+      iamAndNet: "Task ENI bound to Private App Subnet SG allowing only ALB -> container port; Task Role grants read-only S3/RDS/Secrets access."
+      scalingAndFailover: "ECS deployment circuit breaker + desiredCount >= 2 across AZs with target-tracking autoscaling on CPU and ALB request count."
+      metrics: ["WebGL + WASM backend", "Sub-25ms API p95", "Auto circuit breaker"]
+      iacSnippet: |
+        new awsx.ecs.FargateService("studio-api", {
+          cluster: prodCluster.arn,
+          desiredCount: 4,
+          deploymentCircuitBreaker: { enable: true, rollback: true },
+        });
+
+    - id: "ecs-radar"
+      name: "ECS Fargate: Radar & Model Ingest"
+      shortLabel: "ECS: Radar / Model APIs"
+      service: "Amazon ECS Fargate"
+      plane: "vpc-compute"
+      zone: "app-a"
+      cidrOrScope: "10.0.11.0/24 · Private Subnet · awsvpc"
+      azAffected: "a"
+      x: 308
+      y: 342
+      w: 232
+      h: 54
+      summary: "Downloads, decodes, and slices real-time WSR-88D NEXRAD scans and numerical weather model grids into WebGL texture atlases & JSON overlays."
+      iamAndNet: "Outbound upstream radar polling over NAT Gateway A; writes compressed model tiles straight to S3 through the zero-egress S3 Gateway Endpoint."
+      scalingAndFailover: "Replica tasks spread across us-east-1a and us-east-1b via ECS AZ-balanced placement constraints."
+      metrics: ["WSR-88D + NWP models", "S3 VPCE writes", "SQS work dispatch"]
+      iacSnippet: |
+        new aws.appautoscaling.Policy("radar-sqs-scale", {
+          policyType: "TargetTrackingScaling",
+          targetTrackingScalingPolicyConfiguration: { targetValue: 65, predefinedMetricSpecification: { predefinedMetricType: "ECSServiceAverageCPUUtilization" } },
+        });
+
+    - id: "ecs-webhooks"
+      name: "ECS Fargate: Fortune 500 Webhooks"
+      shortLabel: "ECS: Webhook Fanout"
+      service: "Amazon ECS Fargate"
+      plane: "vpc-compute"
+      zone: "app-b"
+      cidrOrScope: "10.0.12.0/24 · Private Subnet · awsvpc"
+      azAffected: "b"
+      x: 618
+      y: 342
+      w: 232
+      h: 54
+      summary: "Processes SQS severe-weather alert batches and delivers HMAC-signed HTTP/2 webhooks to Fortune 500 endpoints with exponential retry & DLQ tracking."
+      iamAndNet: "Consumes SQS batches over VPC Endpoint; signing secrets loaded exclusively at runtime via KMS-backed Secrets Manager."
+      scalingAndFailover: "SQS queue-depth target tracking scales Fargate worker tasks from 2 to 40+ instances in seconds during severe outbreaks."
+      metrics: ["99.98% delivery SLO", "HMAC-SHA256 signed", "Exponential backoff"]
+      iacSnippet: |
+        new awsx.ecs.FargateService("webhook-workers", {
+          cluster: prodCluster.arn,
+          networkConfiguration: { subnets: privateAppSubnets, assignPublicIp: false },
+        });
+
+    - id: "lambda-step"
+      name: "Lambda + Step Functions Orchestration"
+      shortLabel: "Lambda + Step Functions"
+      service: "AWS Lambda + Step Functions"
+      plane: "vpc-compute"
+      zone: "app-b"
+      cidrOrScope: "10.0.12.0/24 · Event-Driven Workflows"
+      azAffected: "b"
+      x: 866
+      y: 342
+      w: 232
+      h: 54
+      summary: "Drives multi-step model post-processing state machines, S3 arrival triggers, scheduled telemetry audits, and automated Pulumi preview hooks."
+      iamAndNet: "Per-function narrow IAM execution roles with KMS env vars and VPC ENI attachment only when RDS queries are required."
+      scalingAndFailover: "Built-in Step Functions retry states, catch handlers, and SQS Dead-Letter Queues ensure zero silent workflow drops."
+      metrics: ["Serverless burst", "State-machine retries", "0 idle compute"]
+      iacSnippet: |
+        new aws.sfn.StateMachine("model-ingest-sfn", {
+          roleArn: sfnRole.arn,
+          definition: modelPipelineDefinition.apply(JSON.stringify),
+        });
+
+    - id: "ec2-io-a"
+      name: "EC2 ASG: High-I/O & GRIB2 Compute (AZ-a)"
+      shortLabel: "EC2 Auto Scaling Group (I/O-Heavy NVMe Workers)"
+      service: "Amazon EC2 Auto Scaling Group"
+      plane: "vpc-compute"
+      zone: "app-a"
+      cidrOrScope: "10.0.11.0/24 · c7gn / r7iz NVMe ASG"
+      azAffected: "a"
+      x: 60
+      y: 404
+      w: 480
+      h: 48
+      summary: "Sustained high-IOPS NVMe + network-optimized EC2 pool executing heavy weather-model binary unpacking, WASM pre-bake pipelines, and burst transcoding."
+      iamAndNet: "IMDSv2 strictly required (hop limit 1), Session Manager (SSM) replaces SSH keys/bastions, EBS volumes KMS-encrypted."
+      scalingAndFailover: "Warm Pool instances join ALB/SQS workloads rapidly while ASG capacity rebalances seamlessly into AZ-b during AZ-a impairment."
+      metrics: ["IMDSv2 enforced", "Zero SSH / SSM only", "NVMe sustained I/O"]
+      iacSnippet: |
+        new aws.autoscaling.Group("io-worker-asg", {
+          vpcZoneIdentifiers: [privateAppA.id, privateAppB.id],
+          launchTemplate: { id: nvmeLt.id, version: "$Latest" },
+          metadataOptions: { httpTokens: "required" },
+        });
+
+    - id: "compute-pool-b"
+      name: "AZ-b Multi-AZ Compute Failover Pool"
+      shortLabel: "AZ-b Warm ECS + EC2 ASG Capacity Pool"
+      service: "ECS + EC2 Multi-AZ Failover Pool"
+      plane: "vpc-compute"
+      zone: "app-b"
+      cidrOrScope: "10.0.12.0/24 · Active-Active Capacity"
+      azAffected: "b"
+      x: 618
+      y: 404
+      w: 480
+      h: 48
+      summary: "Maintains live active-active Studio, Radar, and EC2 I/O capacity in us-east-1b ready to absorb 100% of production traffic on AZ-a failure."
+      iamAndNet: "Identical security group rules and KMS/IAM task roles across AZ-a and AZ-b eliminate asymmetric post-failover permission bugs."
+      scalingAndFailover: "During AZ-a loss, ALB strips AZ-a from DNS & health checks while AZ-b tasks auto-scale within 60 seconds."
+      metrics: ["Active-active HA", "Auto scale-out <60s", "Symmetric IAM/SGs"]
+      iacSnippet: |
+        // ECS spread placement + EC2 ASG Rebalance across AZ-a & AZ-b
+        placementStrategies: [{ type: "spread", field: "attribute:ecs.availability-zone" }]
+
+    - id: "rds-primary"
+      name: "RDS PostgreSQL Multi-AZ Primary"
+      shortLabel: "RDS Primary (AZ-a)"
+      service: "Amazon RDS for PostgreSQL"
+      plane: "data"
+      zone: "data-a"
+      cidrOrScope: "10.0.21.0/24 · Isolated Data Subnet"
+      azAffected: "a"
+      x: 60
+      y: 502
+      w: 232
+      h: 58
+      summary: "Authoritative transactional store for deployment platform state, webhook subscriptions, and Studio broadcast project manifests."
+      iamAndNet: "Inbound TCP 5432 restricted solely to Private App Security Groups; TLS (`rds.force_ssl=1`) and IAM/Secrets auth enforced."
+      scalingAndFailover: "Synchronous block-level replication to AZ-b Standby with automated DNS endpoint promotion (~45–60s RTO, 0 RPO)."
+      metrics: ["Sync replication", "KMS + PITR backups", "Force SSL"]
+      iacSnippet: |
+        new aws.rds.Instance("prod-postgres", {
+          engine: "postgres",
+          multiAz: true,
+          dbSubnetGroupName: dataSubnetGroup.name,
+          storageEncrypted: true,
+        });
+
+    - id: "sqs-events"
+      name: "Amazon SQS + Dead-Letter Queues"
+      shortLabel: "SQS Queues + DLQ"
+      service: "Amazon SQS (SSE-KMS)"
+      plane: "data"
+      zone: "data-a"
+      cidrOrScope: "10.0.21.0/24 · Interface VPCE"
+      x: 308
+      y: 502
+      w: 232
+      h: 58
+      summary: "Decouples upstream severe-weather radar detections and model updates from downstream Fortune 500 webhook fanout bursts."
+      iamAndNet: "Accessed via PrivateLink SQS VPC Endpoint with KMS encryption at rest and redrive policies isolating poisoned payloads to DLQs."
+      scalingAndFailover: "Regional multi-AZ managed durability absorbs 10× tornado-outbreak alert spikes with zero dropped events."
+      metrics: ["Regional Multi-AZ", "Redrive DLQ alarms", "VPCE private"]
+      iacSnippet: |
+        new aws.sqs.Queue("webhook-dispatch-q", {
+          kmsMasterKeyId: dataKey.id,
+          redrivePolicy: dlq.arn.apply((arn) => JSON.stringify({ deadLetterTargetArn: arn, maxReceiveCount: 5 })),
+        });
+
+    - id: "rds-standby"
+      name: "RDS PostgreSQL Sync Standby (AZ-b)"
+      shortLabel: "RDS Standby (AZ-b)"
+      service: "Amazon RDS Multi-AZ Standby"
+      plane: "data"
+      zone: "data-b"
+      cidrOrScope: "10.0.22.0/24 · Isolated Data Subnet"
+      azAffected: "b"
+      x: 618
+      y: 502
+      w: 232
+      h: 58
+      summary: "Passive synchronous standby replica in us-east-1b ready for automatic RDS Multi-AZ writer promotion if us-east-1a fails."
+      iamAndNet: "Lives in AZ-b Private Data Subnet with zero internet route (`0.0.0.0/0` removed) and matching SG ingress rules."
+      scalingAndFailover: "Automatic DNS CNAME flip promotes Standby to Primary while keeping connection strings unchanged for AZ-b ECS tasks."
+      metrics: ["RPO = 0 sync", "Auto CNAME flip", "0 public route"]
+      iacSnippet: |
+        // Managed by RDS multiAz: true -> standby in us-east-1b data subnet
+
+    - id: "s3-gateway"
+      name: "S3 Weather Archive + Gateway VPCE"
+      shortLabel: "S3 Buckets + VPCE"
+      service: "Amazon S3 + S3 Gateway Endpoint"
+      plane: "data"
+      zone: "data-b"
+      cidrOrScope: "10.0.22.0/24 · Gateway VPCE"
+      x: 866
+      y: 502
+      w: 232
+      h: 58
+      summary: "Stores petabyte-ready radar composites, weather model slices, WebGL/WASM Studio assets, and immutable deployment artifacts with Intelligent-Tiering."
+      iamAndNet: "Private VPC routing traverses the free S3 Gateway Endpoint directly (avoiding NAT per-GB charges); Block Public Access enabled."
+      scalingAndFailover: "99.999999999% (11 9s) regional durability across >=3 Availability Zones independent of single-AZ impairments."
+      metrics: ["11 9s durability", "$0 VPCE transfer", "KMS + Versioning"]
+      iacSnippet: |
+        new aws.ec2.VpcEndpoint("s3-gateway", {
+          vpcId: vpc.id,
+          serviceName: "com.amazonaws.us-east-1.s3",
+          routeTableIds: [appRtA.id, appRtB.id],
+        });
+
+    - id: "cloudwatch-adot"
+      name: "CloudWatch + ADOT / Fluent Bit Sidecars"
+      shortLabel: "CloudWatch · ADOT · Fluent Bit"
+      service: "AWS CloudWatch + ADOT Collector"
+      plane: "observability"
+      zone: "obs"
+      cidrOrScope: "VPC Private Telemetry Collectors"
+      x: 56
+      y: 648
+      w: 490
+      h: 64
+      summary: "Collects Container Insights, structured JSON app logs via Fluent Bit, ALB/VPC Flow Logs, and custom ECS/EC2 I/O & SQS queue metrics."
+      iamAndNet: "Log retention policies + metric streams push telemetry without granting application containers direct monitoring-admin credentials."
+      scalingAndFailover: "Drives CloudWatch Composite Alarms wired directly into ECS circuit breakers and Pager/Ops webhooks."
+      metrics: ["Container Insights", "VPC Flow Logs", "Composite Alarms"]
+      iacSnippet: |
+        new aws.cloudwatch.MetricStream("cw-to-grafana", {
+          firehoseArn: telemetryFirehose.arn,
+          outputFormat: "opentelemetry0.7",
+        });
+
+    - id: "grafana-cloud"
+      name: "Grafana Cloud + Loki + Prometheus"
+      shortLabel: "Grafana Cloud · Loki · Prometheus"
+      service: "Grafana Cloud + Loki + Prometheus"
+      plane: "observability"
+      zone: "obs"
+      cidrOrScope: "Unified Metrics · Logs · SLO Alerts"
+      x: 614
+      y: 648
+      w: 490
+      h: 64
+      summary: "Correlates Prometheus high-cardinality service metrics, Loki log streams, and CloudWatch infrastructure telemetry across Studio, deploys, and webhooks."
+      iamAndNet: "Remote-write & Promtail/Alloy ingestion authenticated with scoped API tokens and automated GitHub Actions dashboard promotion."
+      scalingAndFailover: "SaaS-hosted outside the AWS compute VPC so observability & paging stay 100% online during full AZ or ingress incidents."
+      metrics: ["SLO burn alerts", "Loki trace-to-log", "CI-promoted dashboards"]
+      iacSnippet: |
+        // Automated GitHub Actions dashboard validation & promotion -> Grafana Cloud API
+
+  links:
+    - id: "l-r53-cf"
+      from: "r53"
+      to: "cloudfront"
+      protocol: "DNS/TLS"
+      label: "Edge route"
+      planes: ["edge"]
+      flowModes: ["normal", "burst", "failover"]
+    - id: "l-cf-alb"
+      from: "cloudfront"
+      to: "alb-multi-az"
+      protocol: "HTTPS"
+      label: "WAF + Origin Shield"
+      planes: ["edge", "vpc-compute"]
+      flowModes: ["normal", "burst", "failover"]
+    - id: "l-gha-ecr"
+      from: "gha-oidc"
+      to: "ecr-iam"
+      protocol: "OIDC/OCI"
+      label: "Push images"
+      planes: ["platform"]
+      flowModes: ["deploy"]
+    - id: "l-gha-pulumi"
+      from: "gha-oidc"
+      to: "pulumi-platform"
+      protocol: "Trigger"
+      label: "Deploy req"
+      planes: ["platform"]
+      flowModes: ["deploy", "normal"]
+    - id: "l-pulumi-ecs"
+      from: "pulumi-platform"
+      to: "ecs-studio"
+      protocol: "Pulumi"
+      label: "Stack up"
+      planes: ["platform", "vpc-compute"]
+      flowModes: ["deploy"]
+      azAffected: "a"
+    - id: "l-pulumi-hooks"
+      from: "pulumi-platform"
+      to: "ecs-webhooks"
+      protocol: "Pulumi"
+      label: "Stack up"
+      planes: ["platform", "vpc-compute"]
+      flowModes: ["deploy"]
+      azAffected: "b"
+    - id: "l-ecr-studio"
+      from: "ecr-iam"
+      to: "ecs-radar"
+      protocol: "VPCE"
+      label: "Pull image"
+      planes: ["platform", "vpc-compute"]
+      flowModes: ["deploy"]
+      azAffected: "a"
+    - id: "l-alb-studio"
+      from: "alb-multi-az"
+      to: "ecs-studio"
+      protocol: "gRPC/HTTPS"
+      label: "Studio traffic"
+      planes: ["edge", "vpc-compute"]
+      flowModes: ["normal", "burst"]
+      azAffected: "a"
+    - id: "l-alb-radar"
+      from: "alb-multi-az"
+      to: "ecs-radar"
+      protocol: "HTTPS"
+      label: "Radar tiles"
+      planes: ["edge", "vpc-compute"]
+      flowModes: ["normal", "burst"]
+      azAffected: "a"
+    - id: "l-alb-poolb"
+      from: "alb-multi-az"
+      to: "compute-pool-b"
+      protocol: "HTTPS"
+      label: "AZ-b route"
+      planes: ["edge", "vpc-compute"]
+      flowModes: ["normal", "burst", "failover"]
+      azAffected: "b"
+    - id: "l-radar-ec2"
+      from: "ecs-radar"
+      to: "ec2-io-a"
+      protocol: "GRIB2 I/O"
+      label: "Model crunch"
+      planes: ["vpc-compute"]
+      flowModes: ["normal", "burst"]
+      azAffected: "a"
+    - id: "l-radar-nat"
+      from: "ecs-radar"
+      to: "nat-a"
+      protocol: "HTTPS"
+      label: "NEXRAD feed"
+      planes: ["edge", "vpc-compute"]
+      flowModes: ["normal", "burst"]
+      dashed: true
+      azAffected: "a"
+    - id: "l-hooks-natb"
+      from: "ecs-webhooks"
+      to: "nat-b"
+      protocol: "HTTPS"
+      label: "Egress hooks"
+      planes: ["edge", "vpc-compute"]
+      flowModes: ["normal", "burst", "failover"]
+      dashed: true
+      azAffected: "b"
+    - id: "l-studio-rds"
+      from: "ecs-studio"
+      to: "rds-primary"
+      protocol: "TLS:5432"
+      label: "Read/Write"
+      planes: ["vpc-compute", "data"]
+      flowModes: ["normal", "burst"]
+      azAffected: "a"
+    - id: "l-poolb-rdsb"
+      from: "compute-pool-b"
+      to: "rds-standby"
+      protocol: "TLS:5432"
+      label: "Promoted RW"
+      planes: ["vpc-compute", "data"]
+      flowModes: ["failover"]
+      azAffected: "b"
+    - id: "l-rds-sync"
+      from: "rds-primary"
+      to: "rds-standby"
+      protocol: "Sync"
+      label: "Multi-AZ Sync"
+      planes: ["data"]
+      flowModes: ["normal", "burst", "failover"]
+    - id: "l-radar-sqs"
+      from: "ecs-radar"
+      to: "sqs-events"
+      protocol: "SQS"
+      label: "Alert events"
+      planes: ["vpc-compute", "data"]
+      flowModes: ["normal", "burst"]
+      azAffected: "a"
+    - id: "l-sqs-hooks"
+      from: "sqs-events"
+      to: "ecs-webhooks"
+      protocol: "Poll"
+      label: "Consume batch"
+      planes: ["vpc-compute", "data"]
+      flowModes: ["normal", "burst", "failover"]
+      azAffected: "b"
+    - id: "l-sfn-s3"
+      from: "lambda-step"
+      to: "s3-gateway"
+      protocol: "VPCE"
+      label: "Store model"
+      planes: ["vpc-compute", "data"]
+      flowModes: ["normal", "burst", "failover"]
+      azAffected: "b"
+    - id: "l-ec2-s3"
+      from: "ec2-io-a"
+      to: "s3-gateway"
+      protocol: "VPCE"
+      label: "Write tiles"
+      planes: ["vpc-compute", "data"]
+      flowModes: ["normal", "burst"]
+      azAffected: "a"
+    - id: "l-ecs-cw"
+      from: "ec2-io-a"
+      to: "cloudwatch-adot"
+      protocol: "OTLP"
+      label: "Metrics/Logs"
+      planes: ["observability"]
+      flowModes: ["normal", "burst", "deploy"]
+      azAffected: "a"
+    - id: "l-poolb-cw"
+      from: "compute-pool-b"
+      to: "cloudwatch-adot"
+      protocol: "OTLP"
+      label: "AZ-b telemetry"
+      planes: ["observability"]
+      flowModes: ["normal", "burst", "failover"]
+      azAffected: "b"
+    - id: "l-cw-grafana"
+      from: "cloudwatch-adot"
+      to: "grafana-cloud"
+      protocol: "Prom/Loki"
+      label: "Stream SLOs"
+      planes: ["observability"]
+      flowModes: ["normal", "burst", "deploy", "failover"]
+
+projects:
+  - id: "myradar-studio"
+    name: "MyRadar Broadcast & 3D Weather Studio"
+    role: "Creator & Lead Engineer (at MyRadar)"
+    status: "Production · Live Broadcast & 3D"
+    summary: "Built end-to-end for live stream/broadcast production and real-time 3D weather visualization across live radar feeds and numerical weather forecast models using WebGL and WebAssembly (WASM)."
+    description: "Engineered the interactive graphics pipeline, GPU shader compositing, WASM binary weather-model decoding, and broadcast scene controls powering real-time live storm coverage in the browser."
+    liveUrl: "/lab/"
+    liveLabel: "Open Real-Data 3D Storm Lab"
+    badges: ["WebGL", "WebAssembly (WASM)", "TypeScript", "GLSL", "3D Weather Models", "AWS"]
+    highlights:
+      - "Real-time GPU-accelerated 3D rendering of live radar feeds and multi-layer numerical weather models"
+      - "High-throughput WebAssembly (WASM) weather data decoding and geometry generation for smooth live broadcast frame rates"
+      - "End-to-end live stream / broadcast production workflows backed by scalable AWS ECS Fargate & CloudFront delivery"
+
+  - id: "aws-deployment-platform"
+    name: "Self-Service AWS & Pulumi Deployment Platform"
+    role: "Platform Architect (at MyRadar)"
+    status: "Production · Internal PaaS"
+    summary: "Self-service developer deployment platform built on Pulumi Automation APIs, GitHub Actions OIDC, AWS ECS Fargate, EC2, Multi-AZ RDS, and Grafana Cloud observability."
+    description: "Standardized developer workflows and enterprise cloud migrations from bare metal onto repeatable, policy-guarded AWS Multi-AZ infrastructure with zero-ticket stack provisioning."
+    liveUrl: "/systems/"
+    liveLabel: "Inspect AWS Blueprint"
+    badges: ["Pulumi Automation API", "AWS ECS Fargate", "EC2", "GitHub Actions", "Grafana Cloud", "Loki"]
+    highlights:
+      - "Programmatic stack lifecycle management and drift-checked rollouts via Pulumi Automation APIs"
+      - "Supports I/O-heavy ECS Fargate & EC2 radar/model APIs alongside Fortune 500 enterprise webhook fanout"
+      - "Unified SLO alerting and log correlation across CloudWatch, Grafana Cloud, Loki, and Prometheus"
+
+  - id: "fcs"
+    name: "Fries Consulting Services, LLC"
+    role: "Founder & Principal Engineer"
+    status: "Active Practice"
+    summary: "Independent IT infrastructure consulting practice serving non-profits, charter/K-12 schools, and small businesses in Denver/Northern Colorado and remotely across the US."
+    description: "Designs, builds, documents, and monitors open-source private clouds (Proxmox VE + Ceph), Grafana/Prometheus observability stacks, E-Rate & CIPA compliance pipelines, local NVIDIA GPU log classification, and AWS cost optimization."
+    liveUrl: "https://friesconsulting.services"
+    liveLabel: "friesconsulting.services"
+    badges: ["Proxmox VE", "Ceph", "Grafana", "AWS", "Ollama", "React + Cloudflare"]
+    highlights:
+      - "3-node MS-01 private cloud builds (~$4,950 CapEx vs ~$5,616/yr AWS compute baseline)"
+      - "Self-hosted Ollama + NVIDIA GPU CIPA filter log classification processing ~241K weekly events"
+      - "Pre-rendered React + Backblaze B2 + Cloudflare Worker edge architecture"
+
+  - id: "davidfries-studio"
+    name: "davidfries.dev Real-Data 3D Storm Lab & Edge Site"
+    role: "Personal Engineering Showcase"
+    status: "Live · Interactive"
+    summary: "This site: a dark/light telemetry showcase featuring real historical May 9, 2023 Longmont 2\"+ Hail Storm KFTG radar data in 3D WebGL2, an interactive AWS infrastructure blueprint, and B2 + Cloudflare Worker delivery."
+    description: "Pre-rendered React 18 + Vite + TypeScript SPA with cached historical NEXRAD reflectivity & velocity data, Three.js custom GLSL weather shaders, Schema.org JSON-LD, and edge Accept: text/markdown negotiation."
+    liveUrl: "/lab/#longmont-hail"
+    liveLabel: "Launch Longmont Hail 3D Lab"
+    badges: ["Three.js", "WebGL2 / GLSL", "Real NEXRAD Data", "React 18", "TypeScript", "Cloudflare Workers"]
+    highlights:
+      - "Real cached May 9, 2023 Longmont 2\"+ hail storm KFTG reflectivity (N0B), SRM velocity (N0S), 04:20Z hail core progression, NWS Boulder warnings, 2.00\" LSRs & KLMO METARs in 3D"
+      - "Interactive AWS Production VPC & Pulumi Self-Service Deployment Platform explorer with AZ failover simulation"
+      - "26,000-particle 3D weather hero and up to 60k-particle GLSL storm studio"
+
+certifications:
+  - name: "AWS Certified Solutions Architect – Associate"
+    issuer: "Amazon Web Services"
+    date: "March 2022"
+    code: "SAA"
+  - name: "AWS Certified Developer – Associate"
+    issuer: "Amazon Web Services"
+    date: "April 2022"
+    code: "DVA"
+  - name: "AWS Certified SysOps Administrator – Associate"
+    issuer: "Amazon Web Services"
+    date: "May 2022"
+    code: "SOA"
+
+education:
+  - degree: "B.S. Computer Science"
+    concentration: "Cybersecurity concentration"
+    school: "University of North Carolina at Charlotte"
+    date: "December 2020"
+  - degree: "Associate of Science: Software, Systems, Networking"
+    school: "Central Piedmont Community College"
+    date: "May 2017"
+  - degree: "Associate of Arts"
+    school: "Central Piedmont Community College"
+
+achievements:
+  - title: "Eagle Scout, Boy Scouts of America"
+    detail: "Awarded Eagle Scout in 2012; Gold, Silver, and Bronze Palms awarded in 2013–2015."
+
+techMatrix:
+  - category: "Languages, Graphics & WASM"
+    items: ["TypeScript", "Python", "Go", "WebGL2 / GLSL", "WebAssembly (WASM)", "React", "Three.js", "Node.js", "Express (ExpressZodAPI / Zodios)", "Deno", "Flask", "Vue.js", "PowerShell", "Bash", "SQL"]
+  - category: "AWS & Infrastructure as Code"
+    items: ["AWS (ECS Fargate, EC2, EKS, RDS, S3, SQS, Lambda, CloudFront, Route53, WAF, ECR, IAM, Step Functions, VPC)", "Pulumi (Automation API & Dynamic Providers)", "Terraform", "GCP", "Azure", "DigitalOcean", "Cloudflare Workers", "Backblaze B2"]
+  - category: "Containers, Linux & Bare-Metal"
+    items: ["Kubernetes (Bare-Metal, EKS, GKE)", "Docker", "Proxmox VE", "Ceph", "Flatcar Linux", "Ubuntu Server", "Systemd", "GoWatchdog", "Active Directory", "Windows Server"]
+  - category: "Networking & SDN"
+    items: ["FRR (Free Range Routing)", "BGP Config Templating", "White-box Mellanox (Nvidia) Switches", "Envoy Proxy", "Megaport Terraform", "Ubiquiti UniFi", "VLAN Segmentation"]
+  - category: "Observability & Visualization"
+    items: ["Grafana (Cloud & OSS)", "Prometheus", "Thanos", "Loki", "AWS CloudWatch", "InfluxDB", "Telegraf", "Canvas2D & SVG Architecture"]
+  - category: "CI/CD & Data Stores"
+    items: ["GitHub Actions (OIDC)", "GitLab CI/CD", "PostgreSQL", "EdgeDB", "MSSQL", "Ollama / Local NVIDIA GPU"]
+
+aiCrawlers:
+  - "GPTBot"
+  - "OAI-SearchBot"
+  - "ChatGPT-User"
+  - "ClaudeBot"
+  - "Claude-User"
+  - "Claude-SearchBot"
+  - "anthropic-ai"
+  - "PerplexityBot"
+  - "Perplexity-User"
+  - "Google-Extended"
+  - "Applebot"
+  - "Applebot-Extended"
+  - "Bingbot"
+  - "meta-externalagent"
+  - "Amazonbot"
+  - "Bytespider"
+  - "DuckAssistBot"
