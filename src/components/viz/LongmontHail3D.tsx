@@ -35,6 +35,8 @@ interface HailCoreSample {
   hailCoreCells?: number;
   giantHailCells?: number;
   estHailInches: number;
+  updraftStrength?: number;
+  hailStrength?: number;
 }
 
 interface StormRadarFrameRaw {
@@ -62,6 +64,8 @@ interface HailTrackPoint {
   hailCoreCells: number;
   giantHailCells: number;
   estHailInches: number;
+  updraftStrength: number;
+  hailStrength: number;
 }
 
 interface StormWarning {
@@ -116,6 +120,31 @@ interface StormEra5Hour {
   precipMm: number;
 }
 
+interface UpperAirHour {
+  validUtc: string;
+  tempC: number;
+  dewpointC: number;
+  dewpointF: number;
+  capeJkg: number;
+  surfacePressureHpa: number;
+  pwatMm: number;
+  pwatIn: number;
+  t700C: number;
+  t500C: number;
+  lapse700to500Ckm: number;
+  shearSfc500Kt: number;
+  shear700to500Kt: number;
+  shearSfc250Kt: number;
+  wind10mDirDeg: number;
+  wind10mKt: number;
+  wind700DirDeg: number;
+  wind700Kt: number;
+  wind500DirDeg: number;
+  wind500Kt: number;
+  wind250DirDeg: number;
+  wind250Kt: number;
+}
+
 interface LongmontHailRawDataset {
   event: {
     id: string;
@@ -146,6 +175,7 @@ interface LongmontHailRawDataset {
   lsrReports: StormLsr[];
   metars: StormMetar[];
   era5Hourly: StormEra5Hour[];
+  upperAirHourly: UpperAirHour[];
   sources: string[];
 }
 
@@ -179,17 +209,16 @@ const UPDRAFT_COUNT = 1800;
 const HAIL_SHAFT_COUNT = 1500;
 const HELIX_STEPS = 72;
 
-// SE inflow offset from falling hail shaft -> tilted downshear toward core aloft
 const INFLOW_OFFSET_X = 0.44;
 const INFLOW_OFFSET_Z = 0.34;
 const TILT_DX = -0.38;
 const TILT_DZ = -0.3;
 
 const BOOKMARKS = [
-  { id: "init", label: "04:07Z Foothills Init", hhmm: "04:07" },
+  { id: "genesis", label: "03:47Z Foothills Genesis", hhmm: "03:47" },
+  { id: "tower", label: "04:07Z Updraft Building", hhmm: "04:07" },
   { id: "ignition", label: "04:20Z Hail Core Ignition", hhmm: "04:20" },
-  { id: "niwot", label: '04:35Z 1.00" Niwot/Hygiene', hhmm: "04:35" },
-  { id: "surge", label: '04:50Z 1.75" Longmont Surge', hhmm: "04:50" },
+  { id: "surge", label: '04:50Z 1.75" Longmont', hhmm: "04:50" },
   { id: "peak", label: "05:06Z 73 dBZ Peak Core", hhmm: "05:06" },
   { id: "giant", label: '05:16Z 2.00"+ Giant Hail', hhmm: "05:16" },
 ];
@@ -207,36 +236,36 @@ const EXPLAINER_STAGES: Array<{
   product?: RadarProduct;
 }> = [
   {
-    id: "fuel",
-    windowLabel: "04:07Z–04:22Z",
+    id: "genesis",
+    windowLabel: "03:42Z–04:17Z",
     tag: "Stage 1",
-    title: "1. Front Range Upslope Fuel",
-    body: "Moist plains air pushed westward against the Boulder foothills, forcing warm parcels to lift and ignite a 64 dBZ core at 04:20Z.",
-    startUtc: "2023-05-10T04:07:00Z",
-    endUtc: "2023-05-10T04:24:59Z",
-    jumpHhmm: "04:20",
+    title: "1. Smooth Foothills Genesis",
+    body: "Easterly/SE upslope pushed 48–53°F dew points up the Boulder foothills, gradually building cumulus towers from 35 dBZ at 03:47Z to 58 dBZ by 04:17Z.",
+    startUtc: "2023-05-10T03:42:00Z",
+    endUtc: "2023-05-10T04:18:59Z",
+    jumpHhmm: "04:07",
     preset: "iso",
   },
   {
     id: "tilt",
-    windowLabel: "04:25Z–04:50Z",
+    windowLabel: "04:20Z–04:48Z",
     tag: "Stage 2",
-    title: "2. Tilted Rotating Updraft & Shear",
-    body: "Deep vertical wind shear tilted the rotating updraft downshear, keeping warm inflow on the SE flank separated from falling hail so the cell would not choke out.",
-    startUtc: "2023-05-10T04:25:00Z",
-    endUtc: "2023-05-10T04:50:59Z",
-    jumpHhmm: "04:45",
+    title: "2. Hail Core Ignition & Tilted Updraft",
+    body: "30–35 kt vertical wind shear tilted the rotating updraft downshear, keeping warm SE inflow separated from falling precipitation as the hail core ignited at 04:20Z (64 dBZ).",
+    startUtc: "2023-05-10T04:19:00Z",
+    endUtc: "2023-05-10T04:48:59Z",
+    jumpHhmm: "04:20",
     preset: "anatomy",
     product: "hail",
   },
   {
     id: "vault",
-    windowLabel: "04:51Z–05:15Z",
+    windowLabel: "04:50Z–05:13Z",
     tag: "Stage 3",
-    title: "3. −10°C to −30°C Hail Growth Vault",
-    body: "70–85+ mph updrafts suspended hail embryos inside supercooled liquid water (18k–28k ft), cycling stones repeatedly until radar reflectivity peaked at 73 dBZ.",
-    startUtc: "2023-05-10T04:51:00Z",
-    endUtc: "2023-05-10T05:15:59Z",
+    title: "3. 73 dBZ Hail Vault & CC Drop",
+    body: "PWAT surged past 1.00\", feeding supercooled water into the −10°C to −30°C Hail Growth Zone. Tumbling 2\"+ stones spiked reflectivity to 73 dBZ and caused a dual-pol CC drop.",
+    startUtc: "2023-05-10T04:49:00Z",
+    endUtc: "2023-05-10T05:14:59Z",
     jumpHhmm: "05:06",
     preset: "anatomy",
     product: "hail",
@@ -246,11 +275,43 @@ const EXPLAINER_STAGES: Array<{
     windowLabel: "05:16Z–05:55Z",
     tag: "Stage 4",
     title: '4. Back-Building & 2.00"+ Fallout',
-    body: "Repeated regeneration on the western upslope flank slowed eastward exit across Longmont, Erie & Frederick, unloading 2.00\" hen-egg hail and dropping KLMO 10°F.",
-    startUtc: "2023-05-10T05:16:00Z",
+    body: "Western-flank regeneration slowed eastward exit across Longmont, Erie & Frederick, unloading 2.00\" hen-egg hail deep enough to shovel and cooling KLMO 10°F.",
+    startUtc: "2023-05-10T05:15:00Z",
     endUtc: "2023-05-10T06:00:00Z",
     jumpHhmm: "05:16",
     preset: "core",
+  },
+];
+
+const INGREDIENTS_CARDS: Array<{
+  title: string;
+  metric: string;
+  body: string;
+}> = [
+  {
+    title: "Correlation Coefficient (CC / ρhv)",
+    metric: "~0.84–0.93 Hail Drop",
+    body: "Pure rain drops share uniform shape (CC ~0.98–0.99). Wet, irregular, tumbling 2.00\"+ hailstones scatter radar pulses differently in H/V polarizations, producing a localized CC drop inside 65–73 dBZ cores (distinct from <0.75 tornado debris).",
+  },
+  {
+    title: "Precipitable Water (PWAT)",
+    metric: '0.80" → 1.06" (~200% Norm)',
+    body: "Total column moisture surged from 20.3 mm (0.80\") at 04Z to 27.0 mm (1.06\") by 06Z — roughly double early-May norms at 5,050 ft. High PWAT saturated the updraft with supercooled liquid water for rapid wet-growth hail layering.",
+  },
+  {
+    title: "Wind Directions & Clockwise Veering",
+    metric: "ENE/SE Sfc → SSW/SW Aloft",
+    body: "Winds veered ~130° clockwise with height: ENE–ESE (73°–103°) upslope at the surface into a 23 kt SE (133°) 700 hPa low-level jet, turning SSW (199°–206°, 29–33 kt) at 500 hPa and SW (208°–222°, 38–44 kt) at 250 hPa.",
+  },
+  {
+    title: "Vertical Wind Shear",
+    metric: "30–35 kt Sfc–500 · 49 kt Deep",
+    body: "Strong speed and directional shear curved the hodograph to spin up a rotating supercell updraft and tilted the convective tower downshear, dropping heavy hail north/west of the warm SE inflow instead of choking the cell.",
+  },
+  {
+    title: "Dew Points & Instability",
+    metric: "Td 48° → 55°F · 1,900 J/kg CAPE",
+    body: "Rich Front Range dew points (48.6°F rising to 53–55°F at 5,050 ft, equal to ~60°F+ moisture at sea level) under −13.5°C 500 hPa air (~8°C/km lapse rate) built 1,900 J/kg CAPE and sustained elevated nocturnal hail growth past 11 PM MDT.",
   },
 ];
 
@@ -269,7 +330,7 @@ const STORM_VERTEX_SHADER = /* glsl */ `
   varying float vAlpha;
   varying float vDepth;
   varying float vFlash;
-  varying float vRole; // 0 = radar, 2 = hail ice, 3 = inflow, 4 = updraft helix
+  varying float vRole;
 
   void main() {
     vec3 pos = position;
@@ -287,7 +348,6 @@ const STORM_VERTEX_SHADER = /* glsl */ `
       pos.y += (0.014 + coreWeight * 0.045) * sin(phase);
       pos.z += (0.011 + coreWeight * 0.028) * sin(phase * 1.15);
     } else if (role < 2.5) {
-      // Falling hailstones jitter crisply
       pos.x += 0.014 * cos(phase * 1.7);
       pos.y += 0.016 * sin(phase * 1.9);
       pos.z += 0.014 * sin(phase * 1.5);
@@ -319,7 +379,7 @@ const STORM_VERTEX_SHADER = /* glsl */ `
 
 const STORM_FRAGMENT_SHADER = /* glsl */ `
   uniform float uLightMode;
-  uniform float uProductMode; // 0 = dbz, 1 = srm, 2 = hail & updraft
+  uniform float uProductMode;
 
   varying float vNorm;
   varying float vAlpha;
@@ -357,7 +417,6 @@ const STORM_FRAGMENT_SHADER = /* glsl */ `
   }
 
   vec3 updraftRamp(float t, float light) {
-    // Cloud base emerald-cyan -> 0C warm gold-amber -> -10C..-30C HGZ electric violet-white
     vec3 baseCol = light > 0.5 ? vec3(0.02, 0.62, 0.58) : vec3(0.13, 0.88, 0.80);
     vec3 midCol = light > 0.5 ? vec3(0.86, 0.48, 0.02) : vec3(0.99, 0.74, 0.18);
     vec3 hgzCol = light > 0.5 ? vec3(0.62, 0.12, 0.78) : vec3(0.98, 0.86, 1.0);
@@ -421,6 +480,11 @@ function latToZ(lat: number, bounds: LongmontHailRawDataset["bounds"]): number {
   return ((bounds.maxLat - lat) / (bounds.maxLat - bounds.minLat) - 0.5) * WORLD_D;
 }
 
+function degToCompass(deg: number): string {
+  const dirs = ["N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE", "S", "SSW", "SW", "WSW", "W", "WNW", "NW", "NNW"];
+  return dirs[Math.round(((deg % 360) / 22.5)) % 16];
+}
+
 function interpolateHailTrack(
   hailTrack: DecodedHailTrackPoint[],
   currentMs: number
@@ -430,6 +494,8 @@ function interpolateHailTrack(
   maxDbz: number;
   estHailInches: number;
   hailCoreCells: number;
+  updraftStrength: number;
+  hailStrength: number;
   progress: number;
 } | null {
   if (!hailTrack.length) return null;
@@ -446,6 +512,8 @@ function interpolateHailTrack(
       maxDbz: last.maxDbz,
       estHailInches: last.estHailInches,
       hailCoreCells: last.hailCoreCells,
+      updraftStrength: last.updraftStrength ?? 1,
+      hailStrength: last.hailStrength ?? 1,
       progress: 1,
     };
   }
@@ -462,6 +530,12 @@ function interpolateHailTrack(
         estHailInches:
           Math.round((a.estHailInches + (b.estHailInches - a.estHailInches) * t) * 20) / 20,
         hailCoreCells: Math.round(a.hailCoreCells + (b.hailCoreCells - a.hailCoreCells) * t),
+        updraftStrength:
+          (a.updraftStrength ?? clamp((a.maxDbz - 32) / 36, 0, 1)) * (1 - t) +
+          (b.updraftStrength ?? clamp((b.maxDbz - 32) / 36, 0, 1)) * t,
+        hailStrength:
+          (a.hailStrength ?? clamp((a.maxDbz - 56) / 14, 0, 1)) * (1 - t) +
+          (b.hailStrength ?? clamp((b.maxDbz - 56) / 14, 0, 1)) * t,
         progress,
       };
     }
@@ -542,7 +616,7 @@ export function LongmontHail3D() {
   const [dataset, setDataset] = useState<DecodedDataset | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
 
-  const [timelinePos, setTimelinePos] = useState<number>(3); // 04:20Z Hail Core Ignition
+  const [timelinePos, setTimelinePos] = useState<number>(2); // 03:52Z smooth genesis start
   const [playing, setPlaying] = useState<boolean>(true);
   const [playSpeed, setPlaySpeed] = useState<number>(1);
   const [product, setProduct] = useState<RadarProduct>("dbz");
@@ -566,7 +640,7 @@ export function LongmontHail3D() {
   const updraftTagRef = useRef<HTMLDivElement | null>(null);
   const shaftTagRef = useRef<HTMLDivElement | null>(null);
   const setCameraPresetRef = useRef<((preset: CameraPresetId) => void) | null>(null);
-  const timelineRef = useRef<number>(3);
+  const timelineRef = useRef<number>(2);
 
   const controlsRef = useRef({
     playing: true,
@@ -655,8 +729,9 @@ export function LongmontHail3D() {
           validMs: Date.parse(h.validUtc),
         }));
 
-        const ignitionIdx = decodedFrames.findIndex((f) => f.validUtc.includes("04:20"));
-        const initialIdx = ignitionIdx >= 0 ? ignitionIdx : 0;
+        // Start cleanly at 03:52Z so users watch the entire smooth foothills genesis -> 04:20Z -> 73 dBZ lifecycle
+        const genesisIdx = decodedFrames.findIndex((f) => f.validUtc.includes("03:52"));
+        const initialIdx = genesisIdx >= 0 ? genesisIdx : 1;
         timelineRef.current = initialIdx;
         setTimelinePos(initialIdx);
         setDataset({
@@ -717,14 +792,29 @@ export function LongmontHail3D() {
       if (Date.parse(m.validUtc) <= currentMs) latestMetar = m;
     }
 
-    let nearestEra5 = dataset.era5Hourly[0] ?? null;
-    let bestEraDiff = Infinity;
-    for (const e of dataset.era5Hourly) {
-      const diff = Math.abs(Date.parse(e.validUtc) - currentMs);
-      if (diff < bestEraDiff) {
-        bestEraDiff = diff;
-        nearestEra5 = e;
+    const upperList = dataset.upperAirHourly || [];
+    let nearestUpperAir = upperList[0] ?? null;
+    let bestUpperDiff = Infinity;
+    for (const u of upperList) {
+      const diff = Math.abs(Date.parse(u.validUtc) - currentMs);
+      if (diff < bestUpperDiff) {
+        bestUpperDiff = diff;
+        nearestUpperAir = u;
       }
+    }
+    const peakPrestormCape = upperList.reduce(
+      (mx, u) => (u.capeJkg > mx ? u.capeJkg : mx),
+      0
+    );
+
+    // Modeled expected Dual-Pol Correlation Coefficient (rho_hv) inside core
+    let estCc = "0.99 (Rain)";
+    if (maxDbz >= 68) {
+      estCc = "0.84–0.90 (Hail Drop)";
+    } else if (maxDbz >= 62) {
+      estCc = "0.89–0.94 (Wet Hail)";
+    } else if (maxDbz >= 55) {
+      estCc = "0.95–0.97 (Mixed)";
     }
 
     return {
@@ -740,7 +830,9 @@ export function LongmontHail3D() {
       totalUnlockedLsrs: unlockedLsrs.length,
       maxVerifiedHailIn,
       latestMetar,
-      nearestEra5,
+      nearestUpperAir,
+      peakPrestormCape,
+      estCc,
       srmUtc: dataset.decodedSrm[nearestFrame.srmIndex]?.validUtc ?? nearestFrame.validUtc,
     };
   }, [dataset, timelinePos]);
@@ -753,7 +845,7 @@ export function LongmontHail3D() {
     const padY = 8;
     const frames = dataset.decodedFrames;
     const n = frames.length;
-    const minDbzPlot = 45;
+    const minDbzPlot = 30;
     const maxDbzPlot = 76;
 
     const toX = (i: number) => padX + (i / Math.max(1, n - 1)) * (w - padX * 2);
@@ -779,7 +871,7 @@ export function LongmontHail3D() {
 
     const y60 = toY(60);
     const ignitionIdx = frames.findIndex((f) => f.validUtc.includes("04:20"));
-    const x0420 = ignitionIdx >= 0 ? toX(ignitionIdx) : toX(3);
+    const x0420 = ignitionIdx >= 0 ? toX(ignitionIdx) : toX(11);
 
     return { w, h, padY, dbzPath, areaPath, y60, x0420, toX };
   }, [dataset]);
@@ -838,7 +930,6 @@ export function LongmontHail3D() {
         if (disposed || !stage || !canvas) return;
         setRendererMode("WebGL2");
 
-        // Never pass premultipliedAlpha: false on light-mode canvases.
         const renderer = new THREE.WebGLRenderer({
           canvas,
           alpha: false,
@@ -959,7 +1050,7 @@ export function LongmontHail3D() {
           }
         }
 
-        // 2. Cumulative Ground Hail Swath DataTexture (86 x 54)
+        // 2. Cumulative Ground Hail Swath DataTexture
         const { cols, rows } = storm.bounds;
         const swathPixels = new Uint8Array(cols * rows * 4);
         const swathTex = new THREE.DataTexture(swathPixels, cols, rows, THREE.RGBAFormat);
@@ -1034,7 +1125,7 @@ export function LongmontHail3D() {
           });
         }
 
-        // 5. Hail Core Progression Track (Monotonic Eastward Core Path)
+        // 5. Continuous Primary Storm & Hail Core Track (03:47Z genesis -> 05:55Z exit)
         const trackGroup = new THREE.Group();
         scene.add(trackGroup);
         const trackFullPts = storm.decodedHailTrack.map(
@@ -1142,7 +1233,7 @@ export function LongmontHail3D() {
           lsrEntries.push({ validMs: Date.parse(lsr.validUtc), mesh });
         }
 
-        // 8. Volumetric Storm + Tilted Updraft + Inflow + Falling Hail Particle Cloud (34k Pool)
+        // 8. Volumetric Storm + Tilted Updraft + Inflow + Falling Hail Particle Cloud
         const totalPool = MAX_POOL;
         const posArray = new Float32Array(totalPool * 3);
         const normArray = new Float32Array(totalPool);
@@ -1259,6 +1350,8 @@ export function LongmontHail3D() {
 
               const xBase = ((c + 0.5) / cols - 0.5) * WORLD_W;
               const dbzNorm = clamp((dbz - 15) / 58, 0, 1);
+              // Soft fade-in at threshold so nascent cells grow smoothly without popping in
+              const edgeFade = clamp((dbz - thresholdDbz) / 8, 0.08, 1);
 
               let layers = 2;
               if (dbz >= 65) layers = 12;
@@ -1271,18 +1364,18 @@ export function LongmontHail3D() {
               }
 
               let cellNorm = dbzNorm;
-              let cellAlpha = 0.72 + dbzNorm * 0.28;
+              let cellAlpha = (0.72 + dbzNorm * 0.28) * edgeFade;
               if (activeProduct === "srm" && nearestSrm) {
                 const sCode = nearestSrm[cellIdx];
                 if (sCode === 0) continue;
                 const mapped = srmCodeToNorm(sCode);
                 cellNorm = mapped.norm;
-                cellAlpha = 0.52 + mapped.strength * 0.46;
+                cellAlpha = (0.52 + mapped.strength * 0.46) * edgeFade;
               } else if (activeProduct === "hail") {
-                cellAlpha = dbz >= 60 ? 0.92 : dbz >= 55 ? 0.44 : 0.12;
+                cellAlpha = (dbz >= 60 ? 0.92 : dbz >= 55 ? 0.44 : 0.12) * edgeFade;
               }
 
-              const stormTop = (0.28 + Math.pow(dbzNorm, 1.42) * 2.55) * hScale;
+              const stormTop = (0.24 + Math.pow(dbzNorm, 1.42) * 2.55) * hScale;
               const isCore = dbz >= 60 ? 1.0 : dbz >= 52 ? 0.55 : 0.0;
 
               for (let l = 0; l < layers && ptr < maxWeatherBudget; l++) {
@@ -1303,76 +1396,85 @@ export function LongmontHail3D() {
             }
           }
 
-          // Animated 3D Falling Hail Shaft + Elevated Vault & Tilted Rotating Updraft
+          // Smooth continuous genesis -> tilted rotating updraft -> 2"+ falling hail shaft
           const activeCore = interpolateHailTrack(storm.decodedHailTrack, currentMs);
           updraftGroup.visible = updraftEnabled && activeCore !== null;
 
           if (activeCore) {
             const cx = lonToX(activeCore.lon, storm.bounds);
             const cz = latToZ(activeCore.lat, storm.bounds);
-            const intensity = clamp((activeCore.maxDbz - 60) / 13, 0, 1);
-            const shaftCount = Math.floor(HAIL_SHAFT_COUNT * (0.48 + intensity * 0.52));
-            const shaftTop = (1.65 + intensity * 0.45) * hScale;
-            const shaftRadius = 0.17 + intensity * 0.23;
+            const uStr = clamp(activeCore.updraftStrength, 0, 1);
+            const hStr = clamp(activeCore.hailStrength, 0, 1);
 
-            // A. Falling Hail Curtain & Elevated Hail Growth Vault
-            for (let k = 0; k < shaftCount && ptr < totalPool; k++) {
-              const s = seedArray[ptr];
-              const angle = k * 2.39996 + elapsedSec * (k % 3 === 0 ? 1.8 : 0.65);
+            // A. Falling Hail Curtain & Elevated Hail Growth Vault (scales smoothly with hailStrength)
+            if (hStr > 0.02) {
+              const shaftCount = Math.floor(HAIL_SHAFT_COUNT * (0.12 + hStr * 0.88));
+              const shaftTop = (1.15 + hStr * 0.95) * hScale;
+              const shaftRadius = 0.1 + hStr * 0.28;
 
-              if (k < shaftCount * 0.65) {
-                const fallFrac = (((s - elapsedSec * 0.88) % 1) + 1) % 1;
-                const rad = shaftRadius * (0.25 + 0.75 * Math.sqrt((k % 37) / 37));
-                const p3 = ptr * 3;
-                posArray[p3] = cx + Math.cos(angle) * rad;
-                posArray[p3 + 1] = 0.03 + fallFrac * shaftTop;
-                posArray[p3 + 2] = cz + Math.sin(angle) * rad;
-                normArray[ptr] = 0.72 + intensity * 0.28;
-                alphaArray[ptr] = activeProduct === "srm" ? 0.35 : 0.94;
-                coreArray[ptr] = 2.0;
-                ptr++;
-              } else {
-                const vaultU = (k - shaftCount * 0.65) / (shaftCount * 0.35);
-                const rad = shaftRadius * (0.65 + vaultU * 0.95);
-                const p3 = ptr * 3;
-                posArray[p3] = cx + Math.cos(angle) * rad;
-                posArray[p3 + 1] = (1.05 + vaultU * 0.95) * hScale;
-                posArray[p3 + 2] = cz + Math.sin(angle) * rad;
-                normArray[ptr] = 0.94 + s * 0.06;
-                alphaArray[ptr] = activeProduct === "srm" ? 0.35 : 0.9;
-                coreArray[ptr] = 2.0;
-                ptr++;
+              for (let k = 0; k < shaftCount && ptr < totalPool; k++) {
+                const s = seedArray[ptr];
+                const angle = k * 2.39996 + elapsedSec * (k % 3 === 0 ? 1.8 : 0.65);
+
+                if (k < shaftCount * 0.65) {
+                  const fallFrac = (((s - elapsedSec * 0.88) % 1) + 1) % 1;
+                  const rad = shaftRadius * (0.25 + 0.75 * Math.sqrt((k % 37) / 37));
+                  const p3 = ptr * 3;
+                  posArray[p3] = cx + Math.cos(angle) * rad;
+                  posArray[p3 + 1] = 0.03 + fallFrac * shaftTop;
+                  posArray[p3 + 2] = cz + Math.sin(angle) * rad;
+                  normArray[ptr] = 0.55 + hStr * 0.45;
+                  alphaArray[ptr] =
+                    (activeProduct === "srm" ? 0.35 : 0.94) * clamp(hStr * 1.4, 0.15, 1);
+                  coreArray[ptr] = 2.0;
+                  ptr++;
+                } else {
+                  const vaultU = (k - shaftCount * 0.65) / (shaftCount * 0.35);
+                  const rad = shaftRadius * (0.65 + vaultU * 0.95);
+                  const p3 = ptr * 3;
+                  posArray[p3] = cx + Math.cos(angle) * rad;
+                  posArray[p3 + 1] = (0.95 + vaultU * (0.45 + 0.6 * hStr)) * hScale;
+                  posArray[p3 + 2] = cz + Math.sin(angle) * rad;
+                  normArray[ptr] = 0.9 + s * 0.1;
+                  alphaArray[ptr] =
+                    (activeProduct === "srm" ? 0.35 : 0.9) * clamp(hStr * 1.4, 0.15, 1);
+                  coreArray[ptr] = 2.0;
+                  ptr++;
+                }
               }
             }
 
-            // B. Tilted Rotating Updraft Helix + Warm Easterly Upslope Inflow
+            // B. Tilted Rotating Updraft Helix + Warm SE Upslope Inflow (scales smoothly from 03:47Z genesis)
             if (updraftEnabled) {
               const baseX = cx + INFLOW_OFFSET_X;
               const baseZ = cz + INFLOW_OFFSET_Z;
-              const updraftHelixCount = 1300;
-              const inflowCount = UPDRAFT_COUNT - updraftHelixCount;
+              const updraftTop = (0.48 + 1.77 * uStr) * hScale;
+              const updraftHelixCount = Math.floor(1300 * (0.14 + 0.86 * uStr));
+              const inflowCount = Math.floor((UPDRAFT_COUNT - 1300) * (0.28 + 0.72 * uStr));
 
               for (let k = 0; k < updraftHelixCount && ptr < totalPool; k++) {
                 const s = seedArray[ptr];
                 const u = (((s + elapsedSec * 0.58) % 1) + 1) % 1;
-                const axisX = baseX + TILT_DX * u;
-                const axisZ = baseZ + TILT_DZ * u;
-                // Funnel widens at cloud base, narrows in mid-updraft, flares into sheared anvil top
+                const uScaled = u * (0.28 + 0.72 * uStr);
+                const axisX = baseX + TILT_DX * uScaled;
+                const axisZ = baseZ + TILT_DZ * uScaled;
                 const funnelR =
-                  (0.32 - 0.12 * Math.sin(u * Math.PI) + (u > 0.78 ? Math.pow((u - 0.78) / 0.22, 1.5) * 0.58 : 0)) *
-                  (0.85 + 0.3 * intensity);
-                const theta = k * 2.39996 + u * Math.PI * 5.2 - elapsedSec * 2.4;
+                  (0.28 -
+                    0.1 * Math.sin(u * Math.PI) +
+                    (uScaled > 0.78 ? Math.pow((uScaled - 0.78) / 0.22, 1.5) * 0.58 : 0)) *
+                  (0.55 + 0.6 * uStr);
+                const theta = k * 2.39996 + uScaled * Math.PI * 5.2 - elapsedSec * 2.4;
                 const p3 = ptr * 3;
                 posArray[p3] = axisX + Math.cos(theta) * funnelR;
-                posArray[p3 + 1] = 0.06 + u * 2.25 * hScale;
+                posArray[p3 + 1] = 0.06 + u * updraftTop;
                 posArray[p3 + 2] = axisZ + Math.sin(theta) * funnelR;
-                normArray[ptr] = u;
-                alphaArray[ptr] = activeProduct === "hail" ? 0.96 : 0.78;
+                normArray[ptr] = uScaled;
+                alphaArray[ptr] =
+                  (activeProduct === "hail" ? 0.96 : 0.78) * (0.32 + 0.68 * uStr);
                 coreArray[ptr] = 4.0;
                 ptr++;
               }
 
-              // Warm moist plains inflow streaming westward/northwestward from SE into updraft base
               for (let k = 0; k < inflowCount && ptr < totalPool; k++) {
                 const s = seedArray[ptr];
                 const t = (((s + elapsedSec * 0.45) % 1) + 1) % 1;
@@ -1391,13 +1493,14 @@ export function LongmontHail3D() {
                 posArray[p3 + 1] = py;
                 posArray[p3 + 2] = pz;
                 normArray[ptr] = t;
-                alphaArray[ptr] = activeProduct === "hail" ? 0.95 : 0.82;
+                alphaArray[ptr] =
+                  (activeProduct === "hail" ? 0.95 : 0.82) * (0.4 + 0.6 * uStr);
                 coreArray[ptr] = 3.0;
                 ptr++;
               }
 
-              // Update 2 glowing 3D helical streamline ribbons
               for (let h = 0; h < 2; h++) {
+                helixMats[h].opacity = 0.15 + 0.68 * uStr;
                 const posAttrH = helixGeos[h].getAttribute("position") as {
                   array: Float32Array;
                   needsUpdate: boolean;
@@ -1406,28 +1509,34 @@ export function LongmontHail3D() {
                 const phaseOffset = h * Math.PI;
                 for (let sIdx = 0; sIdx < HELIX_STEPS; sIdx++) {
                   const u = sIdx / (HELIX_STEPS - 1);
-                  const ax = baseX + TILT_DX * u;
-                  const az = baseZ + TILT_DZ * u;
-                  const rad = 0.29 - 0.08 * Math.sin(u * Math.PI) + (u > 0.8 ? (u - 0.8) * 1.1 : 0);
-                  const ang = u * Math.PI * 5.0 - elapsedSec * 1.9 + phaseOffset;
+                  const uScaled = u * (0.28 + 0.72 * uStr);
+                  const ax = baseX + TILT_DX * uScaled;
+                  const az = baseZ + TILT_DZ * uScaled;
+                  const rad =
+                    (0.28 - 0.08 * Math.sin(u * Math.PI) + (uScaled > 0.8 ? (uScaled - 0.8) * 1.1 : 0)) *
+                    (0.6 + 0.4 * uStr);
+                  const ang = uScaled * Math.PI * 5.0 - elapsedSec * 1.9 + phaseOffset;
                   arr[sIdx * 3] = ax + Math.cos(ang) * rad;
-                  arr[sIdx * 3 + 1] = 0.08 + u * 2.18 * hScale;
+                  arr[sIdx * 3 + 1] = 0.08 + u * updraftTop;
                   arr[sIdx * 3 + 2] = az + Math.sin(ang) * rad;
                 }
                 posAttrH.needsUpdate = true;
               }
 
-              // Position 0C Freezing Level ring (~35% up) & -10C..-30C Hail Growth Zone ring (~68% up)
+              // Altitude rings fade in cleanly as the growing updraft reaches 0C and -10C..-30C HGZ
               freezingRingLine.position.set(
                 baseX + TILT_DX * 0.35,
                 0.78 * hScale,
                 baseZ + TILT_DZ * 0.35
               );
+              freezingRingMat.opacity = clamp((updraftTop - 0.65 * hScale) / 0.35, 0, 0.75);
+
               hgzRingLine.position.set(
                 baseX + TILT_DX * 0.68,
                 1.48 * hScale,
                 baseZ + TILT_DZ * 0.68
               );
+              hgzRingMat.opacity = clamp((updraftTop - 1.25 * hScale) / 0.35, 0, 0.85);
             }
           }
 
@@ -1572,7 +1681,7 @@ export function LongmontHail3D() {
           if (!reduced && controlsRef.current.playing) {
             if (timelineRef.current >= maxFrameIdx) {
               loopHoldSec += dt;
-              if (loopHoldSec >= 1.8) {
+              if (loopHoldSec >= 2.0) {
                 loopHoldSec = 0;
                 timelineRef.current = 0;
                 setTimelinePos(0);
@@ -1581,7 +1690,7 @@ export function LongmontHail3D() {
               loopHoldSec = 0;
               timelineRef.current = Math.min(
                 maxFrameIdx,
-                timelineRef.current + dt * 0.75 * controlsRef.current.playSpeed
+                timelineRef.current + dt * 1.15 * controlsRef.current.playSpeed
               );
             }
             if (now - lastUiSyncTs > 110) {
@@ -1664,14 +1773,27 @@ export function LongmontHail3D() {
           }
 
           const hs = controlsRef.current.heightScale;
-          const showAnatomy = controlsRef.current.showUpdraft && activeCoreCached !== null;
           if (activeCoreCached) {
             const cx = lonToX(activeCoreCached.lon, storm.bounds);
             const cz = latToZ(activeCoreCached.lat, storm.bounds);
             const baseX = cx + INFLOW_OFFSET_X;
             const baseZ = cz + INFLOW_OFFSET_Z;
+            const uStr = activeCoreCached.updraftStrength;
+            const hStr = activeCoreCached.hailStrength;
+            const updraftTop = (0.48 + 1.77 * uStr) * hs;
+            const showAnatomy = controlsRef.current.showUpdraft;
 
-            projectCallout(coreBadgeRef.current, cx, 1.92 * hs, cz, w, h, "-50%", "-100%", true);
+            projectCallout(
+              coreBadgeRef.current,
+              cx,
+              Math.max(0.85 * hs, updraftTop * 0.92),
+              cz,
+              w,
+              h,
+              "-50%",
+              "-100%",
+              uStr > 0.05
+            );
             projectCallout(
               inflowTagRef.current,
               baseX + 1.15,
@@ -1681,7 +1803,7 @@ export function LongmontHail3D() {
               h,
               "0%",
               "-50%",
-              showAnatomy
+              showAnatomy && uStr > 0.15
             );
             projectCallout(
               updraftTagRef.current,
@@ -1692,7 +1814,7 @@ export function LongmontHail3D() {
               h,
               "10%",
               "-50%",
-              showAnatomy
+              showAnatomy && uStr > 0.55
             );
             projectCallout(
               shaftTagRef.current,
@@ -1703,7 +1825,7 @@ export function LongmontHail3D() {
               h,
               "-108%",
               "-50%",
-              showAnatomy
+              showAnatomy && hStr > 0.25
             );
           } else {
             if (coreBadgeRef.current) coreBadgeRef.current.style.opacity = "0";
@@ -1817,12 +1939,16 @@ export function LongmontHail3D() {
       coreBadgeText = `GIANT HAIL CORE · ${activeCore.maxDbz} dBZ · 2.00"+ HAIL`;
     } else if (activeCore.maxDbz >= 65) {
       coreBadgeText = `SEVERE HAIL CORE · ${activeCore.maxDbz} dBZ · ~${activeCore.estHailInches.toFixed(2)}"`;
-    } else {
+    } else if (activeCore.maxDbz >= 60) {
       coreBadgeText = `HAIL CORE IGNITION · ${activeCore.maxDbz} dBZ · ~${activeCore.estHailInches.toFixed(2)}"`;
+    } else if (activeCore.maxDbz >= 50) {
+      coreBadgeText = `UPDRAFT INTENSIFYING · ${activeCore.maxDbz} dBZ`;
+    } else {
+      coreBadgeText = `FOOTHILLS GENESIS · ${activeCore.maxDbz} dBZ`;
     }
   }
 
-  let statusPillLabel = "FOOTHILLS INIT";
+  let statusPillLabel = "PRE-CONVECTIVE";
   let statusPillClass = "status-pill status-pill--cyan";
   if (isGiantHailPhase) {
     statusPillLabel = '2.00"+ GIANT HAIL';
@@ -1830,10 +1956,42 @@ export function LongmontHail3D() {
   } else if (activeCore && activeCore.maxDbz >= 65) {
     statusPillLabel = "SEVERE HAIL CORE";
     statusPillClass = "status-pill status-pill--warn";
-  } else if (activeCore) {
+  } else if (activeCore && activeCore.maxDbz >= 60) {
     statusPillLabel = "HAIL CORE IGNITION";
     statusPillClass = "status-pill status-pill--warn";
+  } else if (activeCore) {
+    statusPillLabel = "FOOTHILLS GENESIS";
+    statusPillClass = "status-pill status-pill--cyan";
   }
+
+  // Mini Hodograph vector endpoints (center 54,54; scale 0.9 px per kt)
+  const ua = currentState?.nearestUpperAir;
+  const hodoPts = useMemo(() => {
+    if (!ua) return null;
+    const cx = 54;
+    const cy = 54;
+    const sc = 0.85;
+    // Meteorological wind direction = FROM deg -> storm-motion/wind vector points toward (deg + 180)
+    const toPt = (deg: number, kt: number) => {
+      const rad = (deg * Math.PI) / 180;
+      const vx = -kt * Math.sin(rad);
+      const vy = -kt * Math.cos(rad);
+      return { x: cx + vx * sc, y: cy - vy * sc };
+    };
+    const p10 = toPt(ua.wind10mDirDeg, ua.wind10mKt);
+    const p700 = toPt(ua.wind700DirDeg, ua.wind700Kt);
+    const p500 = toPt(ua.wind500DirDeg, ua.wind500Kt);
+    const p250 = toPt(ua.wind250DirDeg, ua.wind250Kt);
+    return {
+      cx,
+      cy,
+      p10,
+      p700,
+      p500,
+      p250,
+      path: `M ${p10.x.toFixed(1)},${p10.y.toFixed(1)} L ${p700.x.toFixed(1)},${p700.y.toFixed(1)} L ${p500.x.toFixed(1)},${p500.y.toFixed(1)} L ${p250.x.toFixed(1)},${p250.y.toFixed(1)}`,
+    };
+  }, [ua]);
 
   return (
     <div style={{ display: "grid", gap: "1rem", marginTop: "1rem" }}>
@@ -1891,7 +2049,7 @@ export function LongmontHail3D() {
           <div className="lab-stage storm-stage" ref={stageRef}>
             <canvas
               ref={canvasRef}
-              aria-label="3D WebGL Longmont May 9, 2023 hail storm core progression and tilted updraft"
+              aria-label="3D WebGL Longmont May 9, 2023 hail storm genesis, tilted updraft, and hail core progression"
             />
 
             {/* Projected Front Range Geographic Pin Labels */}
@@ -1933,17 +2091,17 @@ export function LongmontHail3D() {
 
             {!dataset ? (
               <div className="storm-loading-overlay">
-                Loading cached KFTG WSR-88D &amp; NWS Boulder dataset (299 KB)...
+                Loading cached KFTG WSR-88D &amp; NWS Boulder dataset (466 KB)...
               </div>
             ) : null}
 
             <div className="lab-stage__hud">
               <span>
                 <strong>KFTG WSR-88D</strong> · May 9 MDT ·{" "}
-                {currentState ? `${currentState.utc} (${currentState.mdt})` : "04:20Z"}
+                {currentState ? `${currentState.utc} (${currentState.mdt})` : "03:52Z"}
               </span>
               <span>
-                Max: <strong>{currentState ? `${currentState.maxDbz} dBZ` : "64 dBZ"}</strong> ·
+                Max: <strong>{currentState ? `${currentState.maxDbz} dBZ` : "35 dBZ"}</strong> ·
                 Pts: <strong>{activeParticleCount.toLocaleString()}</strong> · {rendererMode} {fps}{" "}
                 FPS
               </span>
@@ -2017,21 +2175,21 @@ export function LongmontHail3D() {
               <input
                 type="range"
                 min={0}
-                max={dataset ? Math.max(1, dataset.decodedFrames.length - 1) : 22}
+                max={dataset ? Math.max(1, dataset.decodedFrames.length - 1) : 43}
                 step={0.05}
                 value={timelinePos}
-                aria-label="Longmont hail storm timeline scrubber (04:07Z to 05:55Z)"
+                aria-label="Longmont hail storm timeline scrubber (03:42Z to 05:55Z)"
                 onChange={(e) => {
                   setPlaying(false);
                   setTimelinePos(Number(e.target.value));
                 }}
               />
               <div className="storm-timeline-ticks">
-                <span>04:07Z Init</span>
-                <span>04:20Z Hail Core</span>
-                <span>04:50Z Longmont 1.75&quot;</span>
-                <span>05:06Z 73 dBZ Peak</span>
-                <span>05:20Z 2.00&quot;+</span>
+                <span>03:42Z Clear</span>
+                <span>04:02Z Tower</span>
+                <span>04:20Z 64 dBZ</span>
+                <span>04:50Z 1.75&quot;</span>
+                <span>05:06Z 73 dBZ</span>
                 <span>05:55Z</span>
               </div>
             </div>
@@ -2077,7 +2235,7 @@ export function LongmontHail3D() {
             )}
           </div>
 
-          {/* Interactive 4-Stage Meteorological Explainer */}
+          {/* Interactive 4-Stage Meteorological Explainer + 5 Atmospheric Ingredients */}
           <section className="storm-explainer" aria-label="Why Longmont produced 2-inch hail">
             <div className="storm-explainer__head">
               <h3 className="storm-explainer__title">
@@ -2088,6 +2246,7 @@ export function LongmontHail3D() {
                 anchored over Boulder–Longmont–Erie
               </span>
             </div>
+
             <div className="storm-explainer-grid">
               {EXPLAINER_STAGES.map((stage) => {
                 const startMs = Date.parse(stage.startUtc);
@@ -2115,6 +2274,21 @@ export function LongmontHail3D() {
                 );
               })}
             </div>
+
+            <div
+              className="storm-ingredients-grid"
+              aria-label="Atmospheric ingredients and dual-pol signatures"
+            >
+              {INGREDIENTS_CARDS.map((card) => (
+                <div key={card.title} className="storm-ingredient-card">
+                  <div className="storm-ingredient-card__head">
+                    <span>{card.title}</span>
+                    <span className="storm-ingredient-card__metric">{card.metric}</span>
+                  </div>
+                  <div className="storm-ingredient-card__body">{card.body}</div>
+                </div>
+              ))}
+            </div>
           </section>
         </div>
 
@@ -2133,13 +2307,16 @@ export function LongmontHail3D() {
                     ? '2.00"+ Giant Hail Core Active'
                     : activeCore.maxDbz >= 65
                     ? "Severe Hail Vault Intensifying"
-                    : "Hail Core Ignition (≥60 dBZ)"}
+                    : activeCore.maxDbz >= 60
+                    ? "Hail Core Ignition (≥60 dBZ)"
+                    : "Foothills Updraft Genesis"}
                 </strong>
                 <div className="small muted" style={{ marginTop: "0.2rem" }}>
-                  {activeCore.maxDbz} dBZ peak · {activeCore.hailCoreCells} primary core cells (
-                  {currentState?.giantHailCells ?? 0} ≥65 dBZ domain-wide) · ~
-                  {activeCore.estHailInches.toFixed(2)}&quot; radar est ·{" "}
-                  {Math.round(activeCore.progress * 100)}% of eastward track
+                  {activeCore.maxDbz} dBZ primary cell · {activeCore.hailCoreCells} ≥60 dBZ cells
+                  {activeCore.estHailInches > 0
+                    ? ` · ~${activeCore.estHailInches.toFixed(2)}" radar est`
+                    : " · building aloft"}{" "}
+                  · {Math.round(activeCore.progress * 100)}% of track
                 </div>
               </div>
             ) : null}
@@ -2147,16 +2324,16 @@ export function LongmontHail3D() {
             <div className="storm-kv-grid">
               <div className="storm-kv">
                 <span className="storm-kv__label">Scan Time</span>
-                <strong>{currentState ? currentState.utc : "04:20Z"}</strong>
+                <strong>{currentState ? currentState.utc : "03:52Z"}</strong>
               </div>
               <div className="storm-kv">
                 <span className="storm-kv__label">Peak Refl</span>
-                <strong>{currentState ? `${currentState.maxDbz} dBZ` : "64 dBZ"}</strong>
+                <strong>{currentState ? `${currentState.maxDbz} dBZ` : "35 dBZ"}</strong>
               </div>
               <div className="storm-kv">
                 <span className="storm-kv__label">≥60 dBZ Core</span>
                 <strong>
-                  {currentState ? `${currentState.hailCoreCells} cells` : "2 cells"}
+                  {currentState ? `${currentState.hailCoreCells} cells` : "0 cells"}
                 </strong>
               </div>
               <div className="storm-kv">
@@ -2175,12 +2352,12 @@ export function LongmontHail3D() {
             <div className="storm-subcard">
               <div className="storm-subcard__head">
                 <span>Core Intensity Curve (dBZ &amp; ≥60 Area)</span>
-                <span>04:07Z–05:55Z</span>
+                <span>03:42Z–05:55Z</span>
               </div>
               <svg
                 viewBox={`0 0 ${sparkline.w} ${sparkline.h}`}
                 className="storm-sparkline"
-                aria-label="Hail core reflectivity progression from 04:07Z to 05:55Z"
+                aria-label="Hail core reflectivity progression from 03:42Z to 05:55Z"
               >
                 <path d={sparkline.areaPath} fill="rgba(217, 70, 239, 0.18)" />
                 <line
@@ -2226,10 +2403,129 @@ export function LongmontHail3D() {
                   color: "var(--ink-muted)",
                 }}
               >
+                <span>03:47Z Genesis</span>
                 <span>04:20Z 64 dBZ</span>
-                <span>60 dBZ threshold</span>
                 <span>05:06Z 73 dBZ</span>
               </div>
+            </div>
+          ) : null}
+
+          {/* Upper-Air Sounding, PWAT, Shear, Wind Veering & Dual-Pol CC */}
+          {ua && currentState ? (
+            <div className="storm-subcard">
+              <div className="storm-subcard__head">
+                <span>Upper-Air Sounding, PWAT &amp; Shear</span>
+                <span>{ua.validUtc.slice(11, 16)}Z</span>
+              </div>
+              <div className="storm-kv-grid">
+                <div className="storm-kv">
+                  <span className="storm-kv__label">PWAT</span>
+                  <strong>
+                    {ua.pwatIn.toFixed(2)}&quot; ({ua.pwatMm} mm)
+                  </strong>
+                </div>
+                <div className="storm-kv">
+                  <span className="storm-kv__label">Dew Point (Td)</span>
+                  <strong>
+                    {ua.dewpointF}°F ({ua.dewpointC}°C)
+                  </strong>
+                </div>
+                <div className="storm-kv">
+                  <span className="storm-kv__label">Bulk Shear</span>
+                  <strong>
+                    {ua.shearSfc500Kt} kt (Deep {ua.shearSfc250Kt})
+                  </strong>
+                </div>
+                <div className="storm-kv">
+                  <span className="storm-kv__label">Est. CC (ρhv)</span>
+                  <strong>{currentState.estCc}</strong>
+                </div>
+              </div>
+
+              {hodoPts ? (
+                <div className="storm-hodograph-wrap">
+                  <svg
+                    viewBox="0 0 108 108"
+                    className="storm-hodograph-svg"
+                    aria-label="Clockwise veering wind hodograph from 10m to 250 hPa"
+                  >
+                    <circle
+                      cx={hodoPts.cx}
+                      cy={hodoPts.cy}
+                      r={18}
+                      fill="none"
+                      stroke="rgba(148, 163, 184, 0.25)"
+                      strokeWidth="1"
+                    />
+                    <circle
+                      cx={hodoPts.cx}
+                      cy={hodoPts.cy}
+                      r={36}
+                      fill="none"
+                      stroke="rgba(148, 163, 184, 0.25)"
+                      strokeWidth="1"
+                    />
+                    <line
+                      x1={6}
+                      y1={54}
+                      x2={102}
+                      y2={54}
+                      stroke="rgba(148, 163, 184, 0.25)"
+                      strokeWidth="1"
+                    />
+                    <line
+                      x1={54}
+                      y1={6}
+                      x2={54}
+                      y2={102}
+                      stroke="rgba(148, 163, 184, 0.25)"
+                      strokeWidth="1"
+                    />
+                    <path
+                      d={hodoPts.path}
+                      fill="none"
+                      stroke="#f59e0b"
+                      strokeWidth="2"
+                      strokeLinejoin="round"
+                    />
+                    <circle cx={hodoPts.p10.x} cy={hodoPts.p10.y} r="3" fill="#10b981" />
+                    <circle cx={hodoPts.p700.x} cy={hodoPts.p700.y} r="3" fill="#22d3ee" />
+                    <circle cx={hodoPts.p500.x} cy={hodoPts.p500.y} r="3" fill="#f59e0b" />
+                    <circle cx={hodoPts.p250.x} cy={hodoPts.p250.y} r="3" fill="#e879f9" />
+                  </svg>
+
+                  <div className="storm-wind-ladder">
+                    <div className="storm-wind-row">
+                      <span style={{ color: "#10b981" }}>10m Sfc</span>
+                      <span>
+                        {degToCompass(ua.wind10mDirDeg)} {ua.wind10mDirDeg}° / {ua.wind10mKt} kt
+                      </span>
+                    </div>
+                    <div className="storm-wind-row">
+                      <span style={{ color: "#22d3ee" }}>700 hPa</span>
+                      <span>
+                        {degToCompass(ua.wind700DirDeg)} {ua.wind700DirDeg}° / {ua.wind700Kt} kt
+                      </span>
+                    </div>
+                    <div className="storm-wind-row">
+                      <span style={{ color: "#f59e0b" }}>500 hPa</span>
+                      <span>
+                        {degToCompass(ua.wind500DirDeg)} {ua.wind500DirDeg}° / {ua.wind500Kt} kt
+                      </span>
+                    </div>
+                    <div className="storm-wind-row">
+                      <span style={{ color: "#e879f9" }}>250 hPa</span>
+                      <span>
+                        {degToCompass(ua.wind250DirDeg)} {ua.wind250DirDeg}° / {ua.wind250Kt} kt
+                      </span>
+                    </div>
+                    <div className="muted" style={{ fontSize: "0.62rem" }}>
+                      CAPE: {ua.capeJkg} J/kg (Peak {currentState.peakPrestormCape}) · 500T {ua.t500C}
+                      °C
+                    </div>
+                  </div>
+                </div>
+              ) : null}
             </div>
           ) : null}
 
@@ -2265,23 +2561,6 @@ export function LongmontHail3D() {
                 </div>
               </div>
               <div className="storm-metar-raw">{currentState.latestMetar.rawMetar}</div>
-            </div>
-          ) : null}
-
-          {/* ERA5 Reanalysis Shear */}
-          {currentState?.nearestEra5 ? (
-            <div className="storm-subcard">
-              <div className="storm-subcard__head">
-                <span>Open-Meteo ERA5 Shear Profile</span>
-                <span>{currentState.nearestEra5.validUtc.slice(11, 16)}Z</span>
-              </div>
-              <div className="small muted">
-                10m: <strong>{currentState.nearestEra5.wind10mKmh} km/h</strong> @{" "}
-                {currentState.nearestEra5.windDir10mDeg}° → 100m:{" "}
-                <strong>{currentState.nearestEra5.wind100mKmh} km/h</strong> @{" "}
-                {currentState.nearestEra5.windDir100mDeg}° · MSLP{" "}
-                <strong>{currentState.nearestEra5.mslpHpa} hPa</strong>
-              </div>
             </div>
           ) : null}
 
@@ -2372,8 +2651,8 @@ export function LongmontHail3D() {
               </div>
               {currentState.unlockedLsrs.length === 0 ? (
                 <div className="small muted">
-                  Hail core building aloft (04:20Z); first 1.00&quot; ground reports arrive at
-                  04:35Z.
+                  Foothills updraft building (03:47Z–04:20Z); first 1.00&quot; ground reports arrive
+                  at 04:35Z.
                 </div>
               ) : (
                 <div className="storm-lsr-list">

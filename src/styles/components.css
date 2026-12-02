@@ -1642,6 +1642,84 @@
   color: var(--ink-secondary);
 }
 
+.storm-ingredients-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 0.65rem;
+  margin-top: 0.2rem;
+}
+
+.storm-ingredient-card {
+  display: grid;
+  align-content: start;
+  gap: 0.3rem;
+  min-width: 0;
+  padding: 0.72rem 0.8rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background-color: var(--canvas-bg);
+}
+
+.storm-ingredient-card__head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.25rem 0.5rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.storm-ingredient-card__metric {
+  font-family: var(--font-mono);
+  font-size: 0.67rem;
+  color: var(--accent);
+}
+
+.storm-ingredient-card__body {
+  font-size: 0.74rem;
+  line-height: 1.45;
+  color: var(--ink-secondary);
+}
+
+.storm-hodograph-wrap {
+  display: grid;
+  grid-template-columns: 108px 1fr;
+  gap: 0.6rem;
+  align-items: center;
+  margin-top: 0.25rem;
+}
+
+.storm-hodograph-svg {
+  width: 108px;
+  height: 108px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background-color: var(--bg-surface);
+}
+
+.storm-wind-ladder {
+  display: grid;
+  gap: 0.24rem;
+  font-family: var(--font-mono);
+  font-size: 0.67rem;
+  color: var(--ink-secondary);
+}
+
+.storm-wind-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.4rem;
+  padding-bottom: 0.16rem;
+  border-bottom: 1px dashed var(--border);
+}
+
+.storm-wind-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
 /* High-Detail AWS Infrastructure Blueprint */
 .aws-blueprint {
   display: grid;

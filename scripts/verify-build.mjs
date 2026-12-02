@@ -118,11 +118,17 @@ function verifyDiscoveryAndAssets() {
 
   // Verify cached real historical May 9, 2023 Longmont 2"+ hail storm JSON
   const hailJson = JSON.parse(readDist("data/longmont-2023-05-09.json"));
-  assert.ok(hailJson.frames.length >= 20, "Expected >= 20 real KFTG N0B frames");
-  assert.ok(hailJson.srmFrames.length >= 18, "Expected >= 18 real KFTG N0S SRM frames");
-  assert.ok(hailJson.hailTrack.length >= 15, "Expected >= 15 hail core progression track points");
+  assert.ok(hailJson.frames.length >= 40, "Expected >= 40 real KFTG N0B frames");
+  assert.ok(hailJson.srmFrames.length >= 22, "Expected >= 22 real KFTG N0S SRM frames");
+  assert.ok(hailJson.hailTrack.length >= 30, "Expected >= 30 hail core progression track points");
   assert.ok(hailJson.warnings.length >= 4, "Expected >= 4 NWS Boulder warnings");
   assert.ok(hailJson.metars.length >= 7, "Expected >= 7 KLMO AWOS METARs");
+  assert.ok(
+    Array.isArray(hailJson.upperAirHourly) && hailJson.upperAirHourly.length >= 6,
+    "Expected >= 6 upper-air profile hours"
+  );
+  const maxPwatIn = Math.max(...hailJson.upperAirHourly.map((u) => u.pwatIn));
+  assert.ok(maxPwatIn >= 0.95, `Expected peak PWAT >= 0.95", got ${maxPwatIn}`);
   assert.ok(
     hailJson.lsrReports.some((r) => r.typeCode === "H" && (r.magnitude || 0) >= 2.0),
     'Expected at least one >= 2.00" hail LSR report'

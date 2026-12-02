@@ -210,7 +210,7 @@ export function HomePage() {
                 <Link to="/lab/#longmont-hail" className="btn btn--primary btn--sm">
                   Launch 3D Hail Replay →
                 </Link>
-                <span className="mono small dim">04:07Z – 05:55Z</span>
+                <span className="mono small dim">03:42Z – 05:55Z</span>
               </div>
             </article>
           </div>
@@ -243,12 +243,13 @@ export function HomePage() {
                 <Link to="/lab/#longmont-hail">Longmont 2&quot;+ Hail Core Progression</Link>
               </h3>
               <p className="panel__body">
-                Scrub through 23 real WSR-88D reflectivity &amp; SRM velocity scans from 04:20Z hail
-                core ignition through the 73 dBZ core, cumulative hail swath, and 2.00&quot; LSRs.
+                Scrub through 44 real WSR-88D reflectivity &amp; SRM velocity scans from smooth
+                03:47Z foothills genesis through 04:20Z ignition, the 73 dBZ core, PWAT/wind shear,
+                and 2.00&quot; LSRs.
               </p>
               <div className="panel__footer">
                 <Link to="/lab/#longmont-hail">Open Hail Replay →</Link>
-                <span className="mono small dim">298 KB JSON</span>
+                <span className="mono small dim">466 KB JSON</span>
               </div>
             </article>
 

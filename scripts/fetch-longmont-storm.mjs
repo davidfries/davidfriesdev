@@ -15,26 +15,47 @@ const BBOX = {
 const COLS = 86;
 const ROWS = 54;
 
-// May 9, 2023 evening MDT (10:07 PM – 11:55 PM MDT) corresponds to 2023-05-10 04:07Z – 05:55Z UTC
+// May 9, 2023 evening MDT (9:42 PM – 11:55 PM MDT) corresponds to 2023-05-10 03:42Z – 05:55Z UTC
 const TARGET_N0B_HHMM = [
+  "0342",
+  "0347",
+  "0352",
+  "0357",
+  "0402",
+  "0404",
   "0407",
+  "0409",
   "0412",
+  "0414",
   "0417",
   "0420",
   "0422",
   "0425",
+  "0427",
   "0430",
+  "0432",
   "0435",
+  "0438",
   "0440",
+  "0443",
   "0445",
+  "0448",
   "0450",
+  "0453",
   "0455",
+  "0458",
   "0501",
+  "0503",
   "0506",
+  "0508",
   "0511",
+  "0513",
   "0516",
+  "0519",
   "0521",
+  "0524",
   "0526",
+  "0529",
   "0531",
   "0536",
   "0541",
@@ -43,6 +64,10 @@ const TARGET_N0B_HHMM = [
 ];
 
 const TARGET_N0S_HHMM = [
+  "0344",
+  "0349",
+  "0354",
+  "0359",
   "0404",
   "0409",
   "0414",
@@ -76,9 +101,12 @@ function roundCoord(val) {
   return Math.round(val * 10000) / 10000;
 }
 
+function clamp(v, lo, hi) {
+  return Math.max(lo, Math.min(hi, v));
+}
+
 function estimateHailInchesFromDbz(maxDbz) {
   if (maxDbz < 60) return 0;
-  // Smooth mapping: 60 dBZ -> 1.00", 64 dBZ -> 1.25", 68 dBZ -> 1.75", 70 dBZ -> 2.00", 73 dBZ -> 2.25"
   let inches = 1.0;
   if (maxDbz <= 64) {
     inches = 1.0 + ((maxDbz - 60) / 4) * 0.25;
@@ -204,21 +232,33 @@ function sampleGrid(png, wld, mapValue) {
 }
 
 async function fetchText(url) {
-  const res = await fetch(url);
+  const res = await fetch(url, { signal: AbortSignal.timeout(15000) });
   if (!res.ok) throw new Error(`HTTP ${res.status} for ${url}`);
   return res.text();
 }
 
 async function fetchJson(url) {
-  const res = await fetch(url);
+  const res = await fetch(url, { signal: AbortSignal.timeout(15000) });
   if (!res.ok) throw new Error(`HTTP ${res.status} for ${url}`);
   return res.json();
 }
 
 async function fetchBuffer(url) {
-  const res = await fetch(url);
+  const res = await fetch(url, { signal: AbortSignal.timeout(15000) });
   if (!res.ok) throw new Error(`HTTP ${res.status} for ${url}`);
   return Buffer.from(await res.arrayBuffer());
+}
+
+async function mapBatched(items, batchSize, fn) {
+  const results = new Array(items.length);
+  for (let i = 0; i < items.length; i += batchSize) {
+    const slice = items.slice(i, i + batchSize);
+    const out = await Promise.all(slice.map((item, j) => fn(item, i + j)));
+    for (let j = 0; j < out.length; j++) {
+      results[i + j] = out[j];
+    }
+  }
+  return results;
 }
 
 function polygonOverlapsBbox(ring) {
@@ -255,6 +295,81 @@ function parseNullableFloat(val) {
   return Number.isFinite(n) ? n : null;
 }
 
+function extractClusters(grid, minCellDbz, minPeakDbz) {
+  const lonSpan = BBOX.maxLon - BBOX.minLon;
+  const latSpan = BBOX.maxLat - BBOX.minLat;
+  const vis = new Uint8Array(COLS * ROWS);
+  const clusters = [];
+
+  for (let r = 0; r < ROWS; r++) {
+    for (let c = 0; c < COLS; c++) {
+      const idx = r * COLS + c;
+      if (vis[idx] || grid[idx] < minCellDbz) continue;
+
+      const queue = [[r, c]];
+      vis[idx] = 1;
+      let count = 0;
+      let c60 = 0;
+      let c65 = 0;
+      let maxV = 0;
+      let wSum = 0;
+      let latSum = 0;
+      let lonSum = 0;
+      let peakLat = 40.1672;
+      let peakLon = -105.1019;
+
+      while (queue.length) {
+        const [cr, cc] = queue.pop();
+        const v = grid[cr * COLS + cc];
+        const lat = BBOX.maxLat - ((cr + 0.5) / ROWS) * latSpan;
+        const lon = BBOX.minLon + ((cc + 0.5) / COLS) * lonSpan;
+
+        count++;
+        if (v >= 60) c60++;
+        if (v >= 65) c65++;
+        if (v > maxV) {
+          maxV = v;
+          peakLat = lat;
+          peakLon = lon;
+        }
+        const w = Math.pow(Math.max(1, v - minCellDbz + 4), 2);
+        wSum += w;
+        latSum += lat * w;
+        lonSum += lon * w;
+
+        for (let dr = -2; dr <= 2; dr++) {
+          for (let dc = -2; dc <= 2; dc++) {
+            const nr = cr + dr;
+            const nc = cc + dc;
+            if (nr >= 0 && nr < ROWS && nc >= 0 && nc < COLS) {
+              const nIdx = nr * COLS + nc;
+              if (!vis[nIdx] && grid[nIdx] >= minCellDbz) {
+                vis[nIdx] = 1;
+                queue.push([nr, nc]);
+              }
+            }
+          }
+        }
+      }
+
+      if (maxV >= minPeakDbz && wSum > 0) {
+        clusters.push({
+          count,
+          c60,
+          c65,
+          maxV,
+          lat: latSum / wSum,
+          lon: lonSum / wSum,
+          peakLat,
+          peakLon,
+        });
+      }
+    }
+  }
+
+  return clusters;
+}
+
 async function fetchN0bFrames() {
   const baseUrl =
     "https://mesonet.agron.iastate.edu/archive/data/2023/05/10/GIS/ridge/FTG/N0B";
@@ -264,24 +379,24 @@ async function fetchN0bFrames() {
   );
 
   const selectedHhmm = TARGET_N0B_HHMM.filter((hhmm) => available.has(hhmm));
-  if (selectedHhmm.length < 18) {
-    throw new Error(`Expected >= 18 N0B scans, only matched ${selectedHhmm.length}`);
+  if (selectedHhmm.length < 40) {
+    throw new Error(`Expected >= 40 N0B scans, only matched ${selectedHhmm.length}`);
   }
 
-  let sharedWld = null;
+  const sharedWld = parseWorldFile(
+    await fetchText(`${baseUrl}/FTG_N0B_20230510${selectedHhmm[0]}.wld`)
+  );
+
+  const pngBufs = await mapBatched(selectedHhmm, 8, (hhmm) =>
+    fetchBuffer(`${baseUrl}/FTG_N0B_20230510${hhmm}.png`)
+  );
+
   const frames = [];
   const grids = [];
-  const lonSpan = BBOX.maxLon - BBOX.minLon;
-  const latSpan = BBOX.maxLat - BBOX.minLat;
 
-  for (const hhmm of selectedHhmm) {
-    if (!sharedWld) {
-      sharedWld = parseWorldFile(
-        await fetchText(`${baseUrl}/FTG_N0B_20230510${hhmm}.wld`)
-      );
-    }
-    const pngBuf = await fetchBuffer(`${baseUrl}/FTG_N0B_20230510${hhmm}.png`);
-    const png = decodeIndexedPng(pngBuf);
+  for (let i = 0; i < selectedHhmm.length; i++) {
+    const hhmm = selectedHhmm[i];
+    const png = decodeIndexedPng(pngBufs[i]);
     const grid = sampleGrid(png, sharedWld, (idx) => {
       if (idx < 2) return 0;
       const dbz = Math.round(-32.0 + (idx - 2) * 0.5);
@@ -294,15 +409,13 @@ async function fetchN0bFrames() {
     let giantHailCells = 0;
     let activeCells = 0;
 
-    for (let r = 0; r < ROWS; r++) {
-      for (let c = 0; c < COLS; c++) {
-        const v = grid[r * COLS + c];
-        if (v > 0) activeCells++;
-        if (v > maxDbz) maxDbz = v;
-        if (v >= 50) severeCells++;
-        if (v >= 60) hailCoreCells++;
-        if (v >= 65) giantHailCells++;
-      }
+    for (let k = 0; k < grid.length; k++) {
+      const v = grid[k];
+      if (v > 0) activeCells++;
+      if (v > maxDbz) maxDbz = v;
+      if (v >= 50) severeCells++;
+      if (v >= 60) hailCoreCells++;
+      if (v >= 65) giantHailCells++;
     }
 
     grids.push(grid);
@@ -319,84 +432,21 @@ async function fetchN0bFrames() {
     });
   }
 
-  // Track only the continuous connected-component primary Longmont–Erie–Frederick core
-  // so distant secondary cells near Berthoud/Johnstown do not yank the centroid back and forth.
-  const trackedEntries = [];
+  // 1. Forward pass from 04:20Z ignition onward (>= 58 dBZ connected components)
+  const ignitionIdx = frames.findIndex((f) => f.validUtc.includes("04:20"));
+  if (ignitionIdx < 0) {
+    throw new Error("Missing 04:20Z ignition scan");
+  }
+
+  const trackedByFrame = new Map();
   let prevCore = null;
 
-  for (let fi = 0; fi < frames.length; fi++) {
-    const grid = grids[fi];
-    const vis = new Uint8Array(COLS * ROWS);
-    const clusters = [];
-
-    for (let r = 0; r < ROWS; r++) {
-      for (let c = 0; c < COLS; c++) {
-        const idx = r * COLS + c;
-        if (vis[idx] || grid[idx] < 58) continue;
-
-        const queue = [[r, c]];
-        vis[idx] = 1;
-        let c60 = 0;
-        let c65 = 0;
-        let maxV = 0;
-        let wSum = 0;
-        let latSum = 0;
-        let lonSum = 0;
-        let peakLat = 40.1672;
-        let peakLon = -105.1019;
-
-        while (queue.length) {
-          const [cr, cc] = queue.pop();
-          const v = grid[cr * COLS + cc];
-          const lat = BBOX.maxLat - ((cr + 0.5) / ROWS) * latSpan;
-          const lon = BBOX.minLon + ((cc + 0.5) / COLS) * lonSpan;
-
-          if (v >= 60) c60++;
-          if (v >= 65) c65++;
-          if (v > maxV) {
-            maxV = v;
-            peakLat = lat;
-            peakLon = lon;
-          }
-          const w = Math.pow(v - 54, 2);
-          wSum += w;
-          latSum += lat * w;
-          lonSum += lon * w;
-
-          for (let dr = -2; dr <= 2; dr++) {
-            for (let dc = -2; dc <= 2; dc++) {
-              const nr = cr + dr;
-              const nc = cc + dc;
-              if (nr >= 0 && nr < ROWS && nc >= 0 && nc < COLS) {
-                const nIdx = nr * COLS + nc;
-                if (!vis[nIdx] && grid[nIdx] >= 58) {
-                  vis[nIdx] = 1;
-                  queue.push([nr, nc]);
-                }
-              }
-            }
-          }
-        }
-
-        if (c60 >= 1 && wSum > 0) {
-          clusters.push({
-            c60,
-            c65,
-            maxV,
-            lat: latSum / wSum,
-            lon: lonSum / wSum,
-            peakLat,
-            peakLon,
-          });
-        }
-      }
-    }
-
+  for (let fi = ignitionIdx; fi < frames.length; fi++) {
+    const clusters = extractClusters(grids[fi], 58, 60);
     if (!clusters.length) continue;
 
     let chosen;
     if (!prevCore) {
-      // Seed at Boulder/Niwot ignition (40.06, -105.24)
       chosen = clusters.sort((a, b) => {
         const da = Math.hypot(a.lat - 40.06, a.lon + 105.24);
         const db = Math.hypot(b.lat - 40.06, b.lon + 105.24);
@@ -417,25 +467,58 @@ async function fetchN0bFrames() {
     }
 
     prevCore = chosen;
-    trackedEntries.push({ frameIndex: fi, cluster: chosen });
+    trackedByFrame.set(fi, chosen);
   }
 
-  // Apply gentle 3-point weighted smoothing (0.2*prev + 0.6*curr + 0.2*next) keeping endpoints exact
-  for (let i = 0; i < trackedEntries.length; i++) {
-    const prev = trackedEntries[Math.max(0, i - 1)].cluster;
-    const curr = trackedEntries[i].cluster;
-    const next = trackedEntries[Math.min(trackedEntries.length - 1, i + 1)].cluster;
-    const smoothLat =
-      i === 0 || i === trackedEntries.length - 1
-        ? curr.lat
-        : 0.2 * prev.lat + 0.6 * curr.lat + 0.2 * next.lat;
-    const smoothLon =
-      i === 0 || i === trackedEntries.length - 1
-        ? curr.lon
-        : 0.2 * prev.lon + 0.6 * curr.lon + 0.2 * next.lon;
+  // 2. Backward genesis pass from 04:17Z back toward 03:47Z (>= 34 dBZ convective tower)
+  let nextCore = trackedByFrame.get(ignitionIdx);
+  for (let fi = ignitionIdx - 1; fi >= 0 && nextCore; fi--) {
+    const clusters = extractClusters(grids[fi], 34, 34);
+    const nearby = clusters.filter((cl) => {
+      const d = Math.hypot(cl.lat - nextCore.lat, cl.lon - nextCore.lon);
+      // Stay over Boulder foothills / west of -105.05 so we never jump to unrelated NE cells
+      return d <= 0.16 && cl.lon <= -105.05;
+    });
+    if (!nearby.length) break;
 
-    const frame = frames[trackedEntries[i].frameIndex];
-    frame.hailCore = {
+    const chosen = nearby.sort((a, b) => {
+      const da = Math.hypot(a.lat - nextCore.lat, a.lon - nextCore.lon);
+      const db = Math.hypot(b.lat - nextCore.lat, b.lon - nextCore.lon);
+      const westBonusA = a.lon <= nextCore.lon + 0.02 ? 8 : -8;
+      const westBonusB = b.lon <= nextCore.lon + 0.02 ? 8 : -8;
+      const sa = a.maxV * 1.4 + Math.sqrt(a.count) * 2 + westBonusA - da * 140;
+      const sb = b.maxV * 1.4 + Math.sqrt(b.count) * 2 + westBonusB - db * 140;
+      return sb - sa;
+    })[0];
+
+    trackedByFrame.set(fi, chosen);
+    nextCore = chosen;
+  }
+
+  const orderedIndices = [...trackedByFrame.keys()].sort((a, b) => a - b);
+
+  // 3. Apply 3-point weighted smoothing (keeping genesis start, 04:20Z ignition, and exit end exact)
+  for (let i = 0; i < orderedIndices.length; i++) {
+    const fi = orderedIndices[i];
+    const prev = trackedByFrame.get(orderedIndices[Math.max(0, i - 1)]);
+    const curr = trackedByFrame.get(fi);
+    const next = trackedByFrame.get(
+      orderedIndices[Math.min(orderedIndices.length - 1, i + 1)]
+    );
+
+    const keepExact =
+      i === 0 || i === orderedIndices.length - 1 || fi === ignitionIdx;
+    const smoothLat = keepExact
+      ? curr.lat
+      : 0.2 * prev.lat + 0.6 * curr.lat + 0.2 * next.lat;
+    const smoothLon = keepExact
+      ? curr.lon
+      : 0.2 * prev.lon + 0.6 * curr.lon + 0.2 * next.lon;
+
+    const updraftStrength = Math.round(clamp((curr.maxV - 32) / 36, 0, 1) * 100) / 100;
+    const hailStrength = Math.round(clamp((curr.maxV - 56) / 14, 0, 1) * 100) / 100;
+
+    frames[fi].hailCore = {
       lon: roundCoord(smoothLon),
       lat: roundCoord(smoothLat),
       peakLon: roundCoord(curr.peakLon),
@@ -444,6 +527,8 @@ async function fetchN0bFrames() {
       hailCoreCells: curr.c60,
       giantHailCells: curr.c65,
       estHailInches: estimateHailInchesFromDbz(curr.maxV),
+      updraftStrength,
+      hailStrength,
     };
   }
 
@@ -459,25 +544,25 @@ async function fetchN0sFrames() {
   );
 
   const selectedHhmm = TARGET_N0S_HHMM.filter((hhmm) => available.has(hhmm));
-  if (selectedHhmm.length < 18) {
-    throw new Error(`Expected >= 18 N0S scans, only matched ${selectedHhmm.length}`);
+  if (selectedHhmm.length < 22) {
+    throw new Error(`Expected >= 22 N0S scans, only matched ${selectedHhmm.length}`);
   }
 
-  let sharedWld = null;
-  const srmFrames = [];
+  const sharedWld = parseWorldFile(
+    await fetchText(`${baseUrl}/FTG_N0S_20230510${selectedHhmm[0]}.wld`)
+  );
 
-  for (const hhmm of selectedHhmm) {
-    if (!sharedWld) {
-      sharedWld = parseWorldFile(
-        await fetchText(`${baseUrl}/FTG_N0S_20230510${hhmm}.wld`)
-      );
-    }
-    const pngBuf = await fetchBuffer(`${baseUrl}/FTG_N0S_20230510${hhmm}.png`);
-    const png = decodeIndexedPng(pngBuf);
+  const pngBufs = await mapBatched(selectedHhmm, 8, (hhmm) =>
+    fetchBuffer(`${baseUrl}/FTG_N0S_20230510${hhmm}.png`)
+  );
+
+  const srmFrames = [];
+  for (let i = 0; i < selectedHhmm.length; i++) {
+    const png = decodeIndexedPng(pngBufs[i]);
     const grid = sampleGrid(png, sharedWld, (idx) => (idx <= 15 ? idx : 0));
 
     srmFrames.push({
-      validUtc: hhmmToUtcIso(hhmm),
+      validUtc: hhmmToUtcIso(selectedHhmm[i]),
       dataB64: Buffer.from(grid).toString("base64"),
     });
   }
@@ -533,7 +618,6 @@ async function fetchWarnings() {
 }
 
 async function fetchLsrReports() {
-  // Note: IEM lsr.geojson uses plural `wfos=BOU` and still needs explicit wfo filter
   const url =
     "https://mesonet.agron.iastate.edu/geojson/lsr.geojson?wfos=BOU&sts=2023-05-10T04:00Z&ets=2023-05-10T06:30Z";
   const fc = await fetchJson(url);
@@ -589,10 +673,10 @@ async function fetchKlmoMetars() {
   for (let i = 1; i < lines.length; i++) {
     const cols = lines[i].split(",");
     if (cols.length < 12) continue;
-    const validStr = cols[1]; // YYYY-MM-DD HH:MM
+    const validStr = cols[1];
     if (!validStr.startsWith("2023-05-10 ")) continue;
     const hhmm = validStr.slice(11, 16);
-    if (hhmm < "03:30" || hhmm > "06:30") continue;
+    if (hhmm < "03:15" || hhmm > "06:30") continue;
 
     metars.push({
       validUtc: `${validStr.slice(0, 10)}T${hhmm}:00Z`,
@@ -639,22 +723,130 @@ async function fetchEra5Hourly() {
   return rows;
 }
 
+async function fetchUpperAirProfile() {
+  const vars = [
+    "temperature_2m",
+    "dew_point_2m",
+    "cape",
+    "surface_pressure",
+    "wind_speed_10m",
+    "wind_direction_10m",
+    "temperature_700hPa",
+    "relative_humidity_700hPa",
+    "wind_speed_700hPa",
+    "wind_direction_700hPa",
+    "temperature_500hPa",
+    "relative_humidity_500hPa",
+    "wind_speed_500hPa",
+    "wind_direction_500hPa",
+    "wind_speed_250hPa",
+    "wind_direction_250hPa",
+  ];
+  const url = `https://historical-forecast-api.open-meteo.com/v1/forecast?latitude=40.1672&longitude=-105.1019&start_date=2023-05-10&end_date=2023-05-10&hourly=${vars.join(",")}&timezone=UTC`;
+  const data = await fetchJson(url);
+  const h = data.hourly;
+  const out = [];
+
+  const toUvKt = (kmh, deg) => {
+    const kt = kmh * 0.539957;
+    const rad = (deg * Math.PI) / 180;
+    return [-kt * Math.sin(rad), -kt * Math.cos(rad)];
+  };
+
+  for (let i = 0; i < (h.time || []).length; i++) {
+    const t = h.time[i];
+    if (t < "2023-05-10T00:00" || t > "2023-05-10T06:00") continue;
+
+    const sfcP = h.surface_pressure[i];
+    const t2 = h.temperature_2m[i];
+    const td2 = h.dew_point_2m[i];
+    const esSfc = 6.112 * Math.exp((17.67 * td2) / (td2 + 243.5));
+    const qSfc = (0.622 * esSfc) / (sfcP - 0.378 * esSfc);
+
+    const qAt = (p) => {
+      const temp = h[`temperature_${p}hPa`][i];
+      const rh = h[`relative_humidity_${p}hPa`][i];
+      const es = 6.112 * Math.exp((17.67 * temp) / (temp + 243.5));
+      const e = (rh / 100) * es;
+      return (0.622 * e) / (p - 0.378 * e);
+    };
+
+    const q700 = qAt(700);
+    const q500 = qAt(500);
+    const q300 = q500 * 0.18;
+    const pts = [
+      [sfcP, qSfc],
+      [700, q700],
+      [500, q500],
+      [300, q300],
+    ];
+    let pwatMm = 0;
+    for (let k = 0; k < pts.length - 1; k++) {
+      pwatMm +=
+        ((pts[k][1] + pts[k + 1][1]) / 2) *
+        (((pts[k][0] - pts[k + 1][0]) * 100) / 9.80665);
+    }
+
+    const [u10, v10] = toUvKt(h.wind_speed_10m[i], h.wind_direction_10m[i]);
+    const [u700, v700] = toUvKt(h.wind_speed_700hPa[i], h.wind_direction_700hPa[i]);
+    const [u500, v500] = toUvKt(h.wind_speed_500hPa[i], h.wind_direction_500hPa[i]);
+    const [u250, v250] = toUvKt(h.wind_speed_250hPa[i], h.wind_direction_250hPa[i]);
+
+    const t700C = h.temperature_700hPa[i];
+    const t500C = h.temperature_500hPa[i];
+
+    out.push({
+      validUtc: `${t}:00Z`,
+      tempC: Math.round(t2 * 10) / 10,
+      dewpointC: Math.round(td2 * 10) / 10,
+      dewpointF: Math.round((td2 * 1.8 + 32) * 10) / 10,
+      capeJkg: Math.round(h.cape[i] || 0),
+      surfacePressureHpa: Math.round(sfcP * 10) / 10,
+      pwatMm: Math.round(pwatMm * 10) / 10,
+      pwatIn: Math.round((pwatMm / 25.4) * 100) / 100,
+      t700C: Math.round(t700C * 10) / 10,
+      t500C: Math.round(t500C * 10) / 10,
+      lapse700to500Ckm: Math.round(((t700C - t500C) / 2.65) * 10) / 10,
+      shearSfc500Kt: Math.round(Math.hypot(u500 - u10, v500 - v10)),
+      shear700to500Kt: Math.round(Math.hypot(u500 - u700, v500 - v700)),
+      shearSfc250Kt: Math.round(Math.hypot(u250 - u10, v250 - v10)),
+      wind10mDirDeg: Math.round(h.wind_direction_10m[i]),
+      wind10mKt: Math.round(h.wind_speed_10m[i] * 0.539957),
+      wind700DirDeg: Math.round(h.wind_direction_700hPa[i]),
+      wind700Kt: Math.round(h.wind_speed_700hPa[i] * 0.539957),
+      wind500DirDeg: Math.round(h.wind_direction_500hPa[i]),
+      wind500Kt: Math.round(h.wind_speed_500hPa[i] * 0.539957),
+      wind250DirDeg: Math.round(h.wind_direction_250hPa[i]),
+      wind250Kt: Math.round(h.wind_speed_250hPa[i] * 0.539957),
+    });
+  }
+
+  return out;
+}
+
 async function main() {
   console.log(
-    "Fetching real historical May 9, 2023 (2023-05-10 04:07Z–05:55Z UTC) Longmont 2\"+ hail storm data..."
+    'Fetching real historical May 9, 2023 (2023-05-10 03:42Z–05:55Z UTC) Longmont 2"+ hail storm data...'
   );
 
-  const [{ frames }, { srmFrames }, warnings, lsrReports, metars, era5Hourly] =
-    await Promise.all([
-      fetchN0bFrames(),
-      fetchN0sFrames(),
-      fetchWarnings(),
-      fetchLsrReports(),
-      fetchKlmoMetars(),
-      fetchEra5Hourly(),
-    ]);
+  const [
+    { frames },
+    { srmFrames },
+    warnings,
+    lsrReports,
+    metars,
+    era5Hourly,
+    upperAirHourly,
+  ] = await Promise.all([
+    fetchN0bFrames(),
+    fetchN0sFrames(),
+    fetchWarnings(),
+    fetchLsrReports(),
+    fetchKlmoMetars(),
+    fetchEra5Hourly(),
+    fetchUpperAirProfile(),
+  ]);
 
-  // Match each reflectivity frame to the temporally closest SRM velocity scan
   for (const frame of frames) {
     const t0 = Date.parse(frame.validUtc);
     let bestIdx = 0;
@@ -669,7 +861,6 @@ async function main() {
     frame.srmIndex = bestIdx;
   }
 
-  // Build continuous hail core progression track from tracked primary Longmont–Erie–Frederick core
   const hailTrack = frames
     .filter((f) => f.hailCore !== null)
     .map((f) => ({
@@ -680,6 +871,8 @@ async function main() {
       hailCoreCells: f.hailCore.hailCoreCells,
       giantHailCells: f.hailCore.giantHailCells,
       estHailInches: f.hailCore.estHailInches,
+      updraftStrength: f.hailCore.updraftStrength,
+      hailStrength: f.hailCore.hailStrength,
     }));
 
   const payload = {
@@ -687,7 +880,7 @@ async function main() {
       id: "longmont-2023-05-09-hail",
       title: 'May 9, 2023 Longmont 2"+ Hail Storm',
       subtitle:
-        'Historical KFTG WSR-88D Base Reflectivity (N0B), Storm-Relative Velocity (N0S), Hail Core Progression, NWS Boulder Warnings & 2.00" LSRs, KLMO METARs & ERA5 Shear',
+        'Historical KFTG WSR-88D Base Reflectivity (N0B), Storm-Relative Velocity (N0S), Hail Core Progression, NWS Boulder Warnings & 2.00" LSRs, KLMO METARs, PWAT & Upper-Air Wind Shear',
       date: "2023-05-09",
       utcDate: "2023-05-10",
       wfo: "BOU",
@@ -762,10 +955,11 @@ async function main() {
     lsrReports,
     metars,
     era5Hourly,
+    upperAirHourly,
     sources: [
       "Iowa Environmental Mesonet (IEM) — KFTG WSR-88D RIDGE N0B/N0S, SBW & WFO BOU LSR Archives",
       "Iowa Environmental Mesonet / FAA — KLMO Longmont Vance Brand AWOS METARs",
-      "Open-Meteo ERA5 Reanalysis — Hourly Surface & 100m Wind Shear Profile",
+      "Open-Meteo ERA5 Reanalysis & Historical Upper-Air Model Analysis — Surface-to-250 hPa Winds, PWAT & CAPE",
     ],
   };
 
@@ -783,7 +977,7 @@ async function main() {
       `${frames.length} N0B frames (peak ${peakMaxDbz} dBZ), ${srmFrames.length} N0S SRM frames, ` +
       `${hailTrack.length} hailTrack points, ${warnings.length} warnings, ` +
       `${lsrReports.length} LSRs (${twoInchLsrs} >= 2.00" hail), ` +
-      `${metars.length} KLMO METARs, ${era5Hourly.length} ERA5 hours.`
+      `${metars.length} KLMO METARs, ${era5Hourly.length} ERA5 hours, ${upperAirHourly.length} upper-air hours.`
   );
 }
 

@@ -87,7 +87,7 @@ function buildLabMarkdown() {
     "",
     "Interactive WebGL2 and Three.js experiments built around real meteorological data and custom GLSL shaders:",
     "",
-    '1. **May 9, 2023 Longmont 2"+ Hail Storm** (`/lab/#longmont-hail`): Cached historical `KFTG` WSR-88D 0.5° Base Reflectivity (`N0B`), Storm-Relative Velocity (`N0S`), 04:20Z hail core progression to 73 dBZ and 2.00"+ hen-egg hail across Longmont, Erie & Frederick, cumulative ground hail swath, NWS Boulder warning polygons & LSRs, `KLMO` AWOS METARs, and Open-Meteo ERA5 wind shear rendered as an interactive 3D storm volume.',
+    '1. **May 9, 2023 Longmont 2"+ Hail Storm** (`/lab/#longmont-hail`): 44 cached historical `KFTG` WSR-88D 0.5° Base Reflectivity (`N0B`) and 27 Storm-Relative Velocity (`N0S`) scans from 03:42Z foothills genesis through 04:20Z hail core ignition, 73 dBZ peak, and 2.00"+ hen-egg hail across Longmont, Erie & Frederick, plus cumulative ground hail swath, tilted 3D updraft & SE upslope inflow, NWS Boulder warnings & LSRs, `KLMO` AWOS METARs, PWAT (`0.80"–1.06"`), and clockwise-veering upper-air wind shear.',
     "2. **3D Atmospheric Particle Studio** (`/lab/#sculptor`): Up to 60,000 GPU particles morphing across a Supercell Mesocyclone, Category-5 Hurricane Eyewall, Colorado Blizzard advection, NEXRAD Doppler Storm Volume, and 250 hPa Jet Stream with live lightning flashes.",
     "3. **3D Wind-Vector & Pressure Swarm** (`/lab/#constellation`): Multi-altitude air-parcel simulation across 1000, 500, and 250 hPa pressure layers connected by dynamic wind-shear lines and steered around a pointer-driven low-pressure cyclone.",
     "",
