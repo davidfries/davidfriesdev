@@ -1499,6 +1499,149 @@
   background-color: #d97706;
 }
 
+.storm-anatomy-tag {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 3;
+  pointer-events: none;
+  opacity: 0;
+  padding: 0.16rem 0.44rem;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  backdrop-filter: blur(6px);
+  box-shadow: var(--shadow-sm);
+  will-change: transform;
+}
+
+.storm-anatomy-tag--inflow {
+  background-color: rgba(6, 78, 59, 0.88);
+  border: 1px solid rgba(52, 211, 153, 0.72);
+  color: #a7f3d0;
+}
+
+.storm-anatomy-tag--updraft {
+  background-color: rgba(120, 53, 15, 0.88);
+  border: 1px solid rgba(251, 191, 36, 0.78);
+  color: #fde68a;
+}
+
+.storm-anatomy-tag--shaft {
+  background-color: rgba(112, 26, 117, 0.88);
+  border: 1px solid rgba(232, 121, 249, 0.75);
+  color: #fae8ff;
+}
+
+[data-theme="light"] .storm-anatomy-tag--inflow {
+  background-color: rgba(236, 253, 245, 0.94);
+  border-color: rgba(5, 150, 105, 0.65);
+  color: #065f46;
+}
+
+[data-theme="light"] .storm-anatomy-tag--updraft {
+  background-color: rgba(255, 251, 235, 0.94);
+  border-color: rgba(217, 119, 6, 0.68);
+  color: #92400e;
+}
+
+[data-theme="light"] .storm-anatomy-tag--shaft {
+  background-color: rgba(253, 244, 255, 0.94);
+  border-color: rgba(162, 28, 175, 0.65);
+  color: #701a75;
+}
+
+.storm-explainer {
+  display: grid;
+  gap: 0.75rem;
+  padding: 0.9rem 1rem;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  background-color: var(--bg-surface);
+}
+
+.storm-explainer__head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem 1rem;
+}
+
+.storm-explainer__title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin: 0;
+}
+
+.storm-explainer-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+
+@media (max-width: 1080px) {
+  .storm-explainer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .storm-explainer-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.storm-stage-card {
+  display: grid;
+  align-content: start;
+  gap: 0.35rem;
+  padding: 0.72rem 0.8rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background-color: var(--bg-subtle);
+  text-align: left;
+  cursor: pointer;
+  color: var(--ink);
+  transition: border-color var(--transition-fast), background-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.storm-stage-card:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-1px);
+}
+
+.storm-stage-card--active {
+  border-color: #d946ef;
+  background-color: rgba(217, 70, 239, 0.09);
+  box-shadow: 0 0 0 1px rgba(217, 70, 239, 0.25);
+}
+
+.storm-stage-card__time {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--accent);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.storm-stage-card__title {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.storm-stage-card__body {
+  font-size: 0.75rem;
+  line-height: 1.45;
+  color: var(--ink-secondary);
+}
+
 /* High-Detail AWS Infrastructure Blueprint */
 .aws-blueprint {
   display: grid;

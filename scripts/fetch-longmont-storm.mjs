@@ -270,6 +270,7 @@ async function fetchN0bFrames() {
 
   let sharedWld = null;
   const frames = [];
+  const grids = [];
   const lonSpan = BBOX.maxLon - BBOX.minLon;
   const latSpan = BBOX.maxLat - BBOX.minLat;
 
@@ -292,47 +293,19 @@ async function fetchN0bFrames() {
     let hailCoreCells = 0;
     let giantHailCells = 0;
     let activeCells = 0;
-    let weightSum = 0;
-    let latSum = 0;
-    let lonSum = 0;
-    let peakLat = 40.1672;
-    let peakLon = -105.1019;
 
     for (let r = 0; r < ROWS; r++) {
-      const lat = BBOX.maxLat - ((r + 0.5) / ROWS) * latSpan;
       for (let c = 0; c < COLS; c++) {
-        const lon = BBOX.minLon + ((c + 0.5) / COLS) * lonSpan;
         const v = grid[r * COLS + c];
         if (v > 0) activeCells++;
-        if (v > maxDbz) {
-          maxDbz = v;
-          peakLat = lat;
-          peakLon = lon;
-        }
+        if (v > maxDbz) maxDbz = v;
         if (v >= 50) severeCells++;
-        if (v >= 60) {
-          hailCoreCells++;
-          const w = Math.pow(v - 55, 2);
-          weightSum += w;
-          latSum += lat * w;
-          lonSum += lon * w;
-        }
+        if (v >= 60) hailCoreCells++;
         if (v >= 65) giantHailCells++;
       }
     }
 
-    const hailCore =
-      hailCoreCells > 0 && weightSum > 0
-        ? {
-            lon: roundCoord(lonSum / weightSum),
-            lat: roundCoord(latSum / weightSum),
-            peakLon: roundCoord(peakLon),
-            peakLat: roundCoord(peakLat),
-            maxDbz,
-            estHailInches: estimateHailInchesFromDbz(maxDbz),
-          }
-        : null;
-
+    grids.push(grid);
     frames.push({
       validUtc: hhmmToUtcIso(hhmm),
       maxDbz,
@@ -340,10 +313,138 @@ async function fetchN0bFrames() {
       hailCoreCells,
       giantHailCells,
       activeCells,
-      hailCore,
+      hailCore: null,
       dbzB64: Buffer.from(grid).toString("base64"),
       srmIndex: 0,
     });
+  }
+
+  // Track only the continuous connected-component primary Longmont–Erie–Frederick core
+  // so distant secondary cells near Berthoud/Johnstown do not yank the centroid back and forth.
+  const trackedEntries = [];
+  let prevCore = null;
+
+  for (let fi = 0; fi < frames.length; fi++) {
+    const grid = grids[fi];
+    const vis = new Uint8Array(COLS * ROWS);
+    const clusters = [];
+
+    for (let r = 0; r < ROWS; r++) {
+      for (let c = 0; c < COLS; c++) {
+        const idx = r * COLS + c;
+        if (vis[idx] || grid[idx] < 58) continue;
+
+        const queue = [[r, c]];
+        vis[idx] = 1;
+        let c60 = 0;
+        let c65 = 0;
+        let maxV = 0;
+        let wSum = 0;
+        let latSum = 0;
+        let lonSum = 0;
+        let peakLat = 40.1672;
+        let peakLon = -105.1019;
+
+        while (queue.length) {
+          const [cr, cc] = queue.pop();
+          const v = grid[cr * COLS + cc];
+          const lat = BBOX.maxLat - ((cr + 0.5) / ROWS) * latSpan;
+          const lon = BBOX.minLon + ((cc + 0.5) / COLS) * lonSpan;
+
+          if (v >= 60) c60++;
+          if (v >= 65) c65++;
+          if (v > maxV) {
+            maxV = v;
+            peakLat = lat;
+            peakLon = lon;
+          }
+          const w = Math.pow(v - 54, 2);
+          wSum += w;
+          latSum += lat * w;
+          lonSum += lon * w;
+
+          for (let dr = -2; dr <= 2; dr++) {
+            for (let dc = -2; dc <= 2; dc++) {
+              const nr = cr + dr;
+              const nc = cc + dc;
+              if (nr >= 0 && nr < ROWS && nc >= 0 && nc < COLS) {
+                const nIdx = nr * COLS + nc;
+                if (!vis[nIdx] && grid[nIdx] >= 58) {
+                  vis[nIdx] = 1;
+                  queue.push([nr, nc]);
+                }
+              }
+            }
+          }
+        }
+
+        if (c60 >= 1 && wSum > 0) {
+          clusters.push({
+            c60,
+            c65,
+            maxV,
+            lat: latSum / wSum,
+            lon: lonSum / wSum,
+            peakLat,
+            peakLon,
+          });
+        }
+      }
+    }
+
+    if (!clusters.length) continue;
+
+    let chosen;
+    if (!prevCore) {
+      // Seed at Boulder/Niwot ignition (40.06, -105.24)
+      chosen = clusters.sort((a, b) => {
+        const da = Math.hypot(a.lat - 40.06, a.lon + 105.24);
+        const db = Math.hypot(b.lat - 40.06, b.lon + 105.24);
+        return b.maxV - db * 120 - (a.maxV - da * 120);
+      })[0];
+    } else {
+      const nearby = clusters.filter(
+        (cl) => Math.hypot(cl.lat - prevCore.lat, cl.lon - prevCore.lon) <= 0.16
+      );
+      const pool = nearby.length ? nearby : clusters;
+      chosen = pool.sort((a, b) => {
+        const da = Math.hypot(a.lat - prevCore.lat, a.lon - prevCore.lon);
+        const db = Math.hypot(b.lat - prevCore.lat, b.lon - prevCore.lon);
+        const sa = a.maxV * 2 + Math.sqrt(a.c60) * 3 - da * 110;
+        const sb = b.maxV * 2 + Math.sqrt(b.c60) * 3 - db * 110;
+        return sb - sa;
+      })[0];
+    }
+
+    prevCore = chosen;
+    trackedEntries.push({ frameIndex: fi, cluster: chosen });
+  }
+
+  // Apply gentle 3-point weighted smoothing (0.2*prev + 0.6*curr + 0.2*next) keeping endpoints exact
+  for (let i = 0; i < trackedEntries.length; i++) {
+    const prev = trackedEntries[Math.max(0, i - 1)].cluster;
+    const curr = trackedEntries[i].cluster;
+    const next = trackedEntries[Math.min(trackedEntries.length - 1, i + 1)].cluster;
+    const smoothLat =
+      i === 0 || i === trackedEntries.length - 1
+        ? curr.lat
+        : 0.2 * prev.lat + 0.6 * curr.lat + 0.2 * next.lat;
+    const smoothLon =
+      i === 0 || i === trackedEntries.length - 1
+        ? curr.lon
+        : 0.2 * prev.lon + 0.6 * curr.lon + 0.2 * next.lon;
+
+    const frame = frames[trackedEntries[i].frameIndex];
+    frame.hailCore = {
+      lon: roundCoord(smoothLon),
+      lat: roundCoord(smoothLat),
+      peakLon: roundCoord(curr.peakLon),
+      peakLat: roundCoord(curr.peakLat),
+      maxDbz: curr.maxV,
+      hailCoreCells: curr.c60,
+      giantHailCells: curr.c65,
+      estHailInches: estimateHailInchesFromDbz(curr.maxV),
+    };
   }
 
   return { frames, worldfile: sharedWld };
@@ -568,16 +669,16 @@ async function main() {
     frame.srmIndex = bestIdx;
   }
 
-  // Build continuous hail core progression track from >= 60 dBZ frames (starting 04:20Z)
+  // Build continuous hail core progression track from tracked primary Longmont–Erie–Frederick core
   const hailTrack = frames
     .filter((f) => f.hailCore !== null)
     .map((f) => ({
       validUtc: f.validUtc,
       lon: f.hailCore.lon,
       lat: f.hailCore.lat,
-      maxDbz: f.maxDbz,
-      hailCoreCells: f.hailCoreCells,
-      giantHailCells: f.giantHailCells,
+      maxDbz: f.hailCore.maxDbz,
+      hailCoreCells: f.hailCore.hailCoreCells,
+      giantHailCells: f.hailCore.giantHailCells,
       estHailInches: f.hailCore.estHailInches,
     }));
 
