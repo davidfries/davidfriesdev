@@ -135,17 +135,28 @@ function buildProjectsMarkdown(data) {
   return [
     "# Projects",
     "",
-    ...projects.flatMap((p) => [
-      `## ${p.name} (${p.status})`,
-      "",
-      p.summary,
-      "",
-      p.description,
-      "",
-      ...p.highlights.map((h) => `- ${h}`),
-      p.repoUrl ? `- Repository: ${p.repoUrl}` : p.liveUrl ? `- URL: ${p.liveUrl}` : "",
-      "",
-    ]),
+    ...projects.flatMap((p) => {
+      const lines = [`## ${p.name} (${p.status})`, ""];
+      if (p.tagline) {
+        lines.push(`> ${p.tagline}`, "");
+      }
+      lines.push(p.summary, "", p.description, "");
+      if (p.philosophy) {
+        lines.push(`**Philosophy:** ${p.philosophy}`, "");
+      }
+      if (p.architecture) {
+        lines.push(`**Architecture:** ${p.architecture}`, "");
+      }
+      if (Array.isArray(p.metrics) && p.metrics.length > 0) {
+        lines.push(`**Highlights:** ${p.metrics.join(" · ")}`, "");
+      }
+      lines.push(...p.highlights.map((h) => `- ${h}`));
+      if (p.liveUrl) lines.push(`- Live URL: ${p.liveUrl}`);
+      if (p.secondaryUrl) lines.push(`- ${p.secondaryLabel || "Resource"}: ${p.secondaryUrl}`);
+      if (p.repoUrl) lines.push(`- Repository: ${p.repoUrl}`);
+      lines.push("");
+      return lines;
+    }),
   ].join("\n");
 }
 
@@ -184,6 +195,12 @@ function buildLlmsTxt(data) {
     `- LinkedIn: ${person.linkedin}`,
     `- Consulting practice: ${person.consultingName} (${person.consultingUrl})`,
     `- Resume PDF: ${base}${person.resumePath}`,
+    "",
+    "## Shipped Products",
+    "",
+    "- [Frazil — Agentic DevOps & MicroVM Cloud](https://frazil.dev) (Cloudflare Workers · Frazil Cells Firecracker microVMs · Frazil DB · OCI/npm Registries · Repo Preflight · D1 IaC Ledger · 30 MCP Tools + OAuth 2.1)",
+    "  - Philosophy: named for frazil ice — small ice crystals that form in turbulent water and bond into solid cover. Frazil crystallizes durable cloud from small portable primitives, keeps your own cloud with no markup or SSO tax, and exposes one auditable OAuth-secured interface to humans and AI agents.",
+    "- [BillTrak 3.0 — Cashflow Intelligence & Hosted MCP](https://billtrak.io) (Next.js 15 · Express 5 + Prisma 7 · Zero-Upload On-Device PDF/CSV · 18-Tool MCP)",
     "",
     "## Key Pages (HTML & Markdown alternates)",
     "",

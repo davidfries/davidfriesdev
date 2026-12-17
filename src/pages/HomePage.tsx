@@ -138,6 +138,90 @@ export function HomePage() {
         </div>
       </section>
 
+      <section className="section" aria-labelledby="home-flagship-heading">
+        <div className="container">
+          <div className="section-header">
+            <div className="section-header__copy">
+              <div className="eyebrow">Shipped Products · Agentic DevOps &amp; FinTech MCP</div>
+              <h2 id="home-flagship-heading">Built &amp; shipped end-to-end for humans and AI agents</h2>
+              <p className="muted">
+                Independently architected, deployed, and operated production full-stack platforms
+                with hosted MCP servers, OAuth 2.1 security, declarative IaC, and zero-upload /
+                zero-cost engineering.
+              </p>
+            </div>
+            <Link to="/projects/" className="btn btn--secondary">
+              Explore All Projects →
+            </Link>
+          </div>
+
+          <div className="grid-2">
+            {projects
+              .filter((proj) => proj.featured)
+              .map((proj) => (
+                <article key={proj.id} className="panel panel--flagship panel--interactive">
+                  <div className="panel__header">
+                    <span>{proj.category || proj.role}</span>
+                    <span className="status-pill status-pill--ok">{proj.status}</span>
+                  </div>
+
+                  <h3 className="panel__title">
+                    <Link to={`/projects/#${proj.id}`}>{proj.name}</Link>
+                  </h3>
+
+                  {proj.tagline ? <p className="project-tagline">{proj.tagline}</p> : null}
+
+                  <p className="panel__body">{proj.summary}</p>
+
+                  {proj.philosophy ? (
+                    <p className="project-philosophy__excerpt">{proj.philosophy}</p>
+                  ) : null}
+
+                  {proj.metrics && proj.metrics.length > 0 ? (
+                    <div className="project-metrics" aria-label={`${proj.name} key metrics`}>
+                      {proj.metrics.map((metric) => (
+                        <span key={metric} className="project-metric-pill">
+                          {metric}
+                        </span>
+                      ))}
+                    </div>
+                  ) : null}
+
+                  <ul className="role-card__list small">
+                    {proj.highlights.slice(0, 3).map((h) => (
+                      <li key={h}>{h}</li>
+                    ))}
+                  </ul>
+
+                  <div className="tag-row">
+                    {proj.badges.slice(0, 6).map((badge) => (
+                      <span key={badge} className="tag tag--highlight">
+                        {badge}
+                      </span>
+                    ))}
+                  </div>
+
+                  <div className="panel__footer">
+                    {proj.liveUrl && proj.liveUrl.startsWith("http") ? (
+                      <a
+                        href={proj.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="btn btn--primary btn--sm"
+                      >
+                        Launch {proj.liveLabel} ↗
+                      </a>
+                    ) : null}
+                    <Link to={`/projects/#${proj.id}`} className="btn btn--ghost btn--sm">
+                      Full Breakdown →
+                    </Link>
+                  </div>
+                </article>
+              ))}
+          </div>
+        </div>
+      </section>
+
       <section className="section section--subtle" aria-labelledby="home-spotlight-heading">
         <div className="container">
           <div className="section-header">
@@ -350,35 +434,38 @@ export function HomePage() {
 
           <div className="grid-2" style={{ alignItems: "stretch" }}>
             <div style={{ display: "grid", gap: "1.25rem" }}>
-              {projects.slice(0, 2).map((proj) => (
-                <article key={proj.id} className="panel panel--accent">
-                  <div className="panel__header">
-                    <span>{proj.role}</span>
-                    <span className="status-pill status-pill--ok">{proj.status}</span>
-                  </div>
-                  <h3 className="panel__title">{proj.name}</h3>
-                  <p className="panel__body">{proj.summary}</p>
-                  <div className="tag-row">
-                    {proj.badges.map((b) => (
-                      <span key={b} className="tag">
-                        {b}
-                      </span>
-                    ))}
-                  </div>
-                  <div className="panel__footer">
-                    {proj.liveUrl && proj.liveUrl.startsWith("http") ? (
-                      <a href={proj.liveUrl} target="_blank" rel="noopener noreferrer">
-                        {proj.liveLabel} ↗
-                      </a>
-                    ) : proj.liveUrl ? (
-                      <Link to={proj.liveUrl}>{proj.liveLabel} →</Link>
-                    ) : null}
-                    <Link to="/projects/" className="muted">
-                      Project details →
-                    </Link>
-                  </div>
-                </article>
-              ))}
+              {projects
+                .filter((proj) => !proj.featured)
+                .slice(0, 2)
+                .map((proj) => (
+                  <article key={proj.id} className="panel panel--accent">
+                    <div className="panel__header">
+                      <span>{proj.role}</span>
+                      <span className="status-pill status-pill--ok">{proj.status}</span>
+                    </div>
+                    <h3 className="panel__title">{proj.name}</h3>
+                    <p className="panel__body">{proj.summary}</p>
+                    <div className="tag-row">
+                      {proj.badges.map((b) => (
+                        <span key={b} className="tag">
+                          {b}
+                        </span>
+                      ))}
+                    </div>
+                    <div className="panel__footer">
+                      {proj.liveUrl && proj.liveUrl.startsWith("http") ? (
+                        <a href={proj.liveUrl} target="_blank" rel="noopener noreferrer">
+                          {proj.liveLabel} ↗
+                        </a>
+                      ) : proj.liveUrl ? (
+                        <Link to={proj.liveUrl}>{proj.liveLabel} →</Link>
+                      ) : null}
+                      <Link to={`/projects/#${proj.id}`} className="muted">
+                        Project details →
+                      </Link>
+                    </div>
+                  </article>
+                ))}
             </div>
 
             <div className="panel" style={{ justifyContent: "space-between" }}>

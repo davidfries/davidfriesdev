@@ -1935,3 +1935,130 @@
   overflow-x: auto;
   color: var(--ink-secondary);
 }
+
+/* Flagship Shipped Products & Project Cards */
+.project-card {
+  scroll-margin-top: 5.5rem;
+}
+
+.panel--flagship {
+  border-color: var(--border-glow);
+  border-top: 3px solid var(--accent);
+  background: linear-gradient(155deg, var(--accent-soft) 0%, var(--bg-surface) 38%);
+  box-shadow: var(--shadow-glow), var(--shadow-sm);
+}
+
+.panel--flagship.panel--interactive:hover {
+  border-color: var(--accent);
+  box-shadow: var(--shadow-glow), var(--shadow-md);
+}
+
+.project-tagline {
+  margin: -0.25rem 0 0;
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--accent);
+}
+
+.project-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.project-philosophy {
+  display: grid;
+  gap: 0.35rem;
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  background-color: var(--bg-subtle);
+}
+
+.project-philosophy__label {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+}
+
+.project-philosophy__text {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--ink-secondary);
+}
+
+.project-philosophy__excerpt {
+  margin: 0;
+  padding-left: 0.85rem;
+  border-left: 2px solid var(--accent);
+  font-size: 0.84rem;
+  line-height: 1.55;
+  color: var(--ink-secondary);
+}
+
+.project-metric-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.22rem 0.58rem;
+  border-radius: 999px;
+  border: 1px solid rgba(52, 211, 153, 0.34);
+  background-color: var(--bg-subtle);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+[data-theme="light"] .project-metric-pill {
+  border-color: rgba(5, 150, 105, 0.32);
+}
+
+.project-arch {
+  display: grid;
+  gap: 0.28rem;
+  padding: 0.65rem 0.85rem;
+  border-radius: var(--radius-md);
+  background-color: var(--canvas-bg);
+  border: 1px solid var(--border);
+  overflow-wrap: anywhere;
+}
+
+.project-arch__label {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+}
+
+.project-arch__text {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: var(--ink-secondary);
+}
+
+.projects-divider {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  margin-top: 2.75rem;
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid var(--border);
+}
+
+@media (max-width: 640px) {
+  .project-metric-pill {
+    white-space: normal;
+  }
+}

@@ -87,11 +87,31 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
     },
     {
       id: "nav-projects",
-      title: "Projects · MyRadar Studio, Deployment Platform & FCS",
+      title: "Projects · Frazil, BillTrak 3.0, MyRadar Studio & Platforms",
       group: "Route",
-      keywords: "projects myradar studio webgl wasm pulumi deployment platform fries consulting",
+      keywords: "projects frazil billtrak mcp agentic myradar studio webgl wasm pulumi deployment platform fries consulting",
       run: () => {
         navigate("/projects/");
+        onClose();
+      },
+    },
+    {
+      id: "proj-frazil",
+      title: "Project · Frazil (Agentic DevOps & MicroVM Cloud)",
+      group: "Project",
+      keywords: "frazil frazil.dev devops agentic devopsagentic cloudflare workers mcp iac opentofu preflight firecracker microvm oauth",
+      run: () => {
+        navigate("/projects/#frazil");
+        onClose();
+      },
+    },
+    {
+      id: "proj-billtrak",
+      title: "Project · BillTrak 3.0 (Cashflow Intelligence & 18-Tool MCP)",
+      group: "Project",
+      keywords: "billtrak cashflow debt fintech mcp oauth pkce cimd nextjs echarts prisma",
+      run: () => {
+        navigate("/projects/#billtrak");
         onClose();
       },
     },

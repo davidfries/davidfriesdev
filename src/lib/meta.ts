@@ -53,7 +53,13 @@ function buildPersonAndWebsiteNodes() {
       "@type": "Place",
       name: person.location,
     },
-    sameAs: [person.github, person.linkedin, person.consultingUrl],
+    sameAs: [
+      person.github,
+      person.linkedin,
+      person.consultingUrl,
+      "https://frazil.dev",
+      "https://billtrak.io",
+    ],
     worksFor: {
       "@type": "Organization",
       name: "MyRadar",
@@ -230,7 +236,7 @@ export function getPageMeta(rawPathname: string): PageMeta {
   if (path === "/projects/") {
     const url = absUrl("/projects/");
     const description =
-      "Engineering work and projects by David Fries including MyRadar Broadcast & 3D Weather Studio (WebGL + WASM), Self-Service AWS & Pulumi Deployment Platform, Fries Consulting Services, and davidfries.dev.";
+      "Engineering work and shipped products by David Fries including Frazil (frazil.dev agentic DevOps & microVM cloud), BillTrak 3.0 (billtrak.io cashflow intelligence & 18-tool hosted MCP), MyRadar 3D Weather Studio (WebGL + WASM), Self-Service AWS & Pulumi Deployment Platform, and Fries Consulting Services.";
     graph.push(
       buildBreadcrumbList([
         { name: "Home", path: "/" },
@@ -247,6 +253,30 @@ export function getPageMeta(rawPathname: string): PageMeta {
       about: { "@id": personId },
       inLanguage: person.language,
     });
+    graph.push(
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://frazil.dev/#app",
+        name: "Frazil — Agentic DevOps & MicroVM Cloud",
+        url: "https://frazil.dev",
+        applicationCategory: "DeveloperApplication",
+        operatingSystem: "Any",
+        description:
+          "Minimalist, barometric DevOps cloud on Cloudflare Workers — named for frazil ice — with Frazil Cells Firecracker microVMs, Frazil DB SQLite/libSQL, OCI & scoped npm registries, a Repo Preflight Engine, D1 IaC Resource Ledger, OpenTofu HCL export, multi-cloud BYOC adapters, and 30 audited MCP tools over OAuth 2.1.",
+        author: { "@id": personId },
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://billtrak.io/#app",
+        name: "BillTrak 3.0 — Cashflow Intelligence & Hosted MCP Platform",
+        url: "https://billtrak.io",
+        applicationCategory: "FinanceApplication",
+        operatingSystem: "Any",
+        description:
+          "Deterministic 365-day cashflow forecasting, cashflow-aware credit card debt payoff planning, 100% on-device bank PDF/CSV parsing, and an 18-tool hosted Streamable HTTP MCP server with OAuth 2.1 + PKCE.",
+        author: { "@id": personId },
+      }
+    );
     return {
       path,
       title: `Projects — ${person.name}`,

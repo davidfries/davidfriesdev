@@ -64,6 +64,14 @@ function verifyHtmlRoutes() {
 
   const notFoundHtml = readDist("404.html");
   assert.ok(notFoundHtml.includes("Signal lost on this route"), "Missing 404 page content");
+
+  const homeHtml = readDist("index.html");
+  assert.ok(homeHtml.includes("Frazil") && homeHtml.includes("frazil.dev"), "Home HTML must showcase Frazil");
+  assert.ok(homeHtml.includes("BillTrak") && homeHtml.includes("billtrak.io"), "Home HTML must showcase BillTrak");
+
+  const projectsHtml = readDist("projects/index.html");
+  assert.ok(projectsHtml.includes("Frazil") && projectsHtml.includes("frazil.dev"), "Projects HTML must showcase Frazil");
+  assert.ok(projectsHtml.includes("BillTrak") && projectsHtml.includes("billtrak.io"), "Projects HTML must showcase BillTrak");
 }
 
 function verifyDiscoveryAndAssets() {
@@ -71,6 +79,8 @@ function verifyDiscoveryAndAssets() {
   assert.ok(llms.includes("David Fries"));
   assert.ok(llms.includes("/llms-full.txt"));
   assert.ok(llms.includes("/profile.json"));
+  assert.ok(llms.includes("frazil.dev"), "llms.txt must link Frazil");
+  assert.ok(llms.includes("billtrak.io"), "llms.txt must link BillTrak");
 
   const llmsFull = readDist("llms-full.txt");
   assert.ok(llmsFull.includes("MyRadar"));
@@ -78,10 +88,20 @@ function verifyDiscoveryAndAssets() {
   assert.ok(!llmsFull.toLowerCase().includes("hooky"), "llms-full.txt still references Hooky");
   assert.ok(llmsFull.includes("WebGL"), "llms-full.txt should highlight WebGL studio work");
   assert.ok(llmsFull.includes("WASM"), "llms-full.txt should highlight WASM studio work");
+  assert.ok(llmsFull.includes("Frazil") && llmsFull.includes("frazil.dev") && llmsFull.includes("frazil ice"), "llms-full.txt must include Frazil and its philosophy");
+  assert.ok(llmsFull.includes("BillTrak") && llmsFull.includes("billtrak.io"), "llms-full.txt must include BillTrak");
+
+  const projectsMd = readDist("projects.md");
+  assert.ok(projectsMd.includes("Frazil") && projectsMd.includes("frazil.dev") && projectsMd.includes("Philosophy"), "projects.md must include Frazil and its philosophy");
+  assert.ok(projectsMd.includes("BillTrak") && projectsMd.includes("billtrak.io"), "projects.md must include BillTrak");
 
   const profileJson = JSON.parse(readDist("profile.json"));
   assert.ok(!JSON.stringify(profileJson).toLowerCase().includes("hooky"), "profile.json still references Hooky");
   assert.equal(profileJson.experience.length, 5);
+  assert.ok(profileJson.projects.length >= 6, "Expected >= 6 projects including Frazil and BillTrak");
+  assert.ok(profileJson.projects.some((p) => p.id === "frazil" && p.liveUrl === "https://frazil.dev" && p.philosophy), "profile.json missing frazil project or philosophy");
+  assert.ok(!JSON.stringify(profileJson).includes("slipstream.davidfries.dev"), "profile.json still references slipstream.davidfries.dev");
+  assert.ok(profileJson.projects.some((p) => p.id === "billtrak"), "profile.json missing billtrak project");
   assert.ok(profileJson.awsBlueprint.nodes.length >= 16, "Expected >= 16 high-detail AWS blueprint nodes");
   const myradarHighlights = profileJson.experience[0].highlights.join(" ");
   assert.ok(myradarHighlights.includes("WebGL") && myradarHighlights.includes("WASM"), "MyRadar experience must highlight WebGL & WASM");

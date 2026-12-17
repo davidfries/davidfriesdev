@@ -16,13 +16,14 @@ person:
   resumePath: "/resume.pdf"
   heroImage: "/images/hero.JPG"
   portraitImage: "/images/me.jpg"
-  tagline: "Engineering AWS deployment platforms, WebGL + WASM 3D weather graphics, and resilient cloud systems."
-  subtitle: "Over a decade spanning AWS infrastructure, Pulumi self-service deployment platforms, WebGL + WebAssembly live broadcast & 3D weather visualization, bare-metal Kubernetes, and real-time observability."
-  description: "Personal engineering portfolio, AWS infrastructure blueprint, and real-data 3D weather WebGL lab of David (DJ) Fries — Senior DevOps & Systems Engineer in Colorado."
+  tagline: "Engineering AWS deployment platforms, AI-native MCP products, WebGL + WASM 3D weather graphics, and resilient cloud systems."
+  subtitle: "Over a decade spanning AWS infrastructure, Pulumi self-service deployment platforms, WebGL + WebAssembly live broadcast & 3D weather visualization, bare-metal Kubernetes, and full-stack AI-agent/MCP products (Frazil & BillTrak)."
+  description: "Personal engineering portfolio of David (DJ) Fries — Senior DevOps & Systems Engineer in Colorado. Creator of Frazil (frazil.dev agentic DevOps & microVM cloud), BillTrak 3.0 (cashflow intelligence & hosted MCP platform), AWS blueprints, and real-data 3D weather WebGL labs."
   bio:
     - "My name is David Fries and I go by DJ. I live in Colorado and build across cloud engineering (AWS, GCP, Azure, and DigitalOcean), self-service deployment platforms, Kubernetes (bare-metal and managed), and GPU-accelerated weather visualization."
     - "At MyRadar, I have primarily engineered our self-service AWS deployment platform with Pulumi Automation APIs and built our Studio product end-to-end for live stream/broadcast and 3D weather visualization across live radar feeds and weather models using WebGL and WebAssembly (WASM)."
     - "Previously, I helped support 10-billion-request/month distributed retail edge infrastructure at 99.99995% SLA, built bare-metal Kubernetes over Mellanox/FRR BGP clusters, and operated 24/7 AWS SRE workloads. Outside of work I enjoy the Colorado outdoors with my wife and interactive 3D graphics experiments."
+    - "Independently, I build and operate AI-native full-stack products — including Frazil (frazil.dev), an agentic DevOps & microVM cloud on Cloudflare Workers, and BillTrak 3.0 (billtrak.io), a zero-upload cashflow & debt intelligence platform with an 18-tool hosted MCP server."
 
 stats:
   - label: "Engineering Tenure"
@@ -805,10 +806,67 @@ awsBlueprint:
       flowModes: ["normal", "burst", "deploy", "failover"]
 
 projects:
+  - id: "frazil"
+    name: "Frazil — Agentic DevOps & MicroVM Cloud"
+    role: "Creator & Architect · Independent Product"
+    status: "Live · Agentic DevOps & MCP"
+    featured: true
+    category: "Flagship Product · Agentic DevOps"
+    tagline: "Ship from prompt to prod. Keep your own cloud."
+    summary: "Minimalist, barometric DevOps cloud built natively on Cloudflare Workers that deploys from GitHub repos into your own cloud accounts, boots Firecracker microVMs (Frazil Cells), and exposes every operation to AI agents over MCP + OAuth 2.1."
+    description: "AI coding agents can generate full-stack apps in minutes, yet cloud wiring, IAM, drift, and surprise bills still stall shipping. Frazil closes that gap with a single-Worker control plane pairing a Repo Preflight Engine, per-user D1 IaC Resource Ledger with SHA-256 drift detection, Frazil Cells (Firecracker microVMs), Frazil DB (managed SQLite/libSQL), native OCI & scoped npm registries, AES-256-GCM secret encryption, and 30 audited MCP tools."
+    philosophy: "Frazil is named for frazil ice — fine ice crystals that nucleate in supercooled, turbulent water and bond into drift pans and solid river ice. The philosophy mirrors that: durable infrastructure should crystallize from small, simple, portable primitives in motion, not from heavyweight platforms that demand calm or lock you in. Deploy into your own cloud; keep state in open formats (OpenTofu, SQLite/libSQL, OCI, npm); charge no cloud markup and no SSO tax; make every action auditable; and give humans and AI agents the same OAuth-secured, declarative interface. Ephemeral by default, owned by you, observable end to end."
+    architecture: "Single-Worker Edge Stack: React 19 + Tailwind CSS v4 + Recharts SPA (Workers Static Assets) · Hono REST API · D1 SQLite IaC Ledger · KV OAuth Store · R2 Artifacts · Native Remote MCP (/mcp) · Frazil Cells on Proxmox/Firecracker + Cloudflare Containers overflow"
+    liveUrl: "https://frazil.dev"
+    liveLabel: "frazil.dev"
+    metrics:
+      - "30 Audited MCP Tools"
+      - "Repo Preflight Engine"
+      - "OpenTofu main.tf Export"
+      - "5 Free-Tier Cloud Adapters"
+      - "Frazil Cells MicroVMs"
+    badges: ["Cloudflare Workers", "TypeScript", "MCP SDK v2", "OAuth 2.1", "Hono", "D1 / KV / R2", "Frazil Cells", "Firecracker", "Frazil DB", "OpenTofu HCL", "AWS SigV4", "Vitest"]
+    highlights:
+      - "Repo Preflight Engine (/api/preflight/analyze & analyze_repo MCP tool): inspects any GitHub repo URL, package.json, file tree, and .env.example to auto-detect modern stacks (React+Vite+Hono, Next.js, TanStack Start, Astro, SvelteKit, Hono API/MCP, AWS Serverless TS, Docker Edge), infer ORMs/bindings/env keys, and select the optimal $0/mo provider."
+      - "Per-User Declarative IaC Resource Ledger in D1: tracks provisioned resources per project & environment with SHA-256 desired-vs-live state hashing, drift detection, declarative Plan Diffs (+create / ~update / =in-sync), native manifests (wrangler.jsonc, AWS SAM template.yaml, fly.toml), and exportable OpenTofu / Terraform HCL (main.tf)."
+      - "Native Remote MCP Server (/mcp) built on @modelcontextprotocol/server (SDK v2) and Cloudflare Agents SDK: exposes 30 audited DevOps tools (analyze_repo, deploy_project, rollback_deployment, spawn_sandbox, create_database, manage_env_vars, estimate_free_tier_fit, and more), live resources (frazil://overview, frazil://providers/free-tiers), and the deploy-repo workflow prompt."
+      - "Frazil Cells, Frazil DB & Package Registries: Firecracker microVMs orchestrated across Proxmox VE with Cloudflare Containers overflow, managed SQLite WAL / libSQL databases with snapshots and deploy bindings, and native OCI v2 + scoped npm registries with uplink proxying."
+      - "Hardened Multi-Cloud & Security Primitives: pluggable adapters for Cloudflare, AWS Free Tier (custom zero-dependency Web Crypto SigV4 signer), Vercel, Fly.io, and Render — secured with OAuth 2.1 (RFC 9728 / RFC 8414), frz_live_... PATs, constant-time token verification, AES-256-GCM encrypted credentials, and Prometheus HTTP SD metrics."
+
+  - id: "billtrak"
+    name: "BillTrak 3.0 — Cashflow Intelligence & Hosted MCP Platform"
+    role: "Founder & Full-Stack Engineer · Production SaaS"
+    status: "Live · FinTech + 18-Tool MCP"
+    featured: true
+    category: "Flagship Product · FinTech & AI"
+    tagline: "Deterministic 365-day cashflow forecasting, cashflow-aware debt payoff, zero-upload privacy, and an 18-tool hosted MCP server for humans & AI agents."
+    summary: "Production personal cashflow intelligence and credit card debt payoff platform pairing a Next.js 15 + Apache ECharts web app on Cloudflare Workers with a hardened Express 5 + Prisma 7 + PostgreSQL/Redis API and a universal Streamable HTTP MCP server."
+    description: "Built as a privacy-first alternative to bank-credential aggregators and brittle spreadsheets. BillTrak runs deterministic UTC cashflow and debt payoff engines, parses bank PDFs and CSVs 100% inside local browser memory so raw financial statements never touch a server, and lets Claude, Cursor, ChatGPT, or custom agents safely analyze and plan money via OAuth 2.1 + PKCE or revocable API keys."
+    architecture: "Hybrid Edge + Zero-Downtime Stack: Next.js 15 + React 19 + Apache ECharts on Cloudflare Workers (billtrak.io) · Express 5 + Prisma 7 + PostgreSQL 16 + Redis + Zod 4 (api.billtrak.io) · Python Web Push Worker · Caddy + Cloudflare Tunnel + Zero-Downtime Rollouts"
+    liveUrl: "https://billtrak.io"
+    liveLabel: "billtrak.io"
+    secondaryUrl: "https://billtrak.io/.well-known/mcp.json"
+    secondaryLabel: "MCP Manifest"
+    metrics:
+      - "18 Hosted MCP Tools"
+      - "Zero-Upload On-Device PDF/CSV"
+      - "7–365d Deterministic Engine"
+      - "Avalanche vs. Snowball Debt"
+      - "OAuth 2.1 + PKCE + SSRF-Safe CIMD"
+    badges: ["Next.js 15", "React 19", "Cloudflare Workers", "Express 5", "Prisma 7", "PostgreSQL 16", "Redis", "MCP Server", "OAuth 2.1 + PKCE", "Apache ECharts", "Python Web Push"]
+    highlights:
+      - "Deterministic Cashflow Command Center: day-by-day UTC balance runway across 30D/90D/180D/1Y horizons with Liquid Cash, 60-day Safe-to-Spend, monthly savings rate, daily living burn-rate deduction, and proactive crunch-date alerts."
+      - "Cashflow-Aware Credit Card Debt Center: simulates Debt Avalanche (highest APR first), Debt Snowball (lowest balance first), and Minimums Only month-by-month with automatic minimum payment rollover, credit utilization / over-limit alerts, and cashflow-safe extra payment sizing."
+      - "Interactive Money Visualizer & What-If Sandbox: Apache ECharts monthly Sankey money flow, interactive bill & payday calendar, category breakdowns, daily ledger, and deterministic What-If scenario overlays with affordability verdicts (comfortable, tight, risky, overdraft) plus shareable deep links."
+      - "100% On-Device Zero-Upload Statement Importer: parses bank PDFs (unpdf) and RFC 4180 CSVs (PapaParse) strictly inside browser memory to auto-detect recurring bills, paychecks, and account balances — raw statements never touch BillTrak servers."
+      - "Universal 18-Tool Hosted MCP Server (api.billtrak.io/mcp): Streamable HTTP & JSON-RPC server with OAuth 2.1 + PKCE S256, SSRF-hardened CIMD metadata resolution (blocking private/loopback/CGNAT/metadata IP ranges), Dynamic Client Registration, rotating tokens, and SHA-256 revocable Personal API Keys (btk_live_...), plus llms.txt & .well-known/mcp.json discovery."
+      - "Production Operations & Testing: Authentik/Google/GitHub OAuth 2.0, Python Web Push bill reminder worker, hardened CSP/HSTS Caddy ingress behind Cloudflare Tunnel, zero-downtime docker rollout deploy script, and comprehensive Jest unit/integration suites covering security, CIMD, MCP, cashflow, and debt engines."
+
   - id: "myradar-studio"
     name: "MyRadar Broadcast & 3D Weather Studio"
     role: "Creator & Lead Engineer (at MyRadar)"
     status: "Production · Live Broadcast & 3D"
+    category: "Enterprise Product · 3D Graphics"
     summary: "Built end-to-end for live stream/broadcast production and real-time 3D weather visualization across live radar feeds and numerical weather forecast models using WebGL and WebAssembly (WASM)."
     description: "Engineered the interactive graphics pipeline, GPU shader compositing, WASM binary weather-model decoding, and broadcast scene controls powering real-time live storm coverage in the browser."
     liveUrl: "/lab/"
@@ -823,6 +881,7 @@ projects:
     name: "Self-Service AWS & Pulumi Deployment Platform"
     role: "Platform Architect (at MyRadar)"
     status: "Production · Internal PaaS"
+    category: "Enterprise Platform · AWS IaC"
     summary: "Self-service developer deployment platform built on Pulumi Automation APIs, GitHub Actions OIDC, AWS ECS Fargate, EC2, Multi-AZ RDS, and Grafana Cloud observability."
     description: "Standardized developer workflows and enterprise cloud migrations from bare metal onto repeatable, policy-guarded AWS Multi-AZ infrastructure with zero-ticket stack provisioning."
     liveUrl: "/systems/"
@@ -837,6 +896,7 @@ projects:
     name: "Fries Consulting Services, LLC"
     role: "Founder & Principal Engineer"
     status: "Active Practice"
+    category: "Consulting Practice"
     summary: "Independent IT infrastructure consulting practice serving non-profits, charter/K-12 schools, and small businesses in Denver/Northern Colorado and remotely across the US."
     description: "Designs, builds, documents, and monitors open-source private clouds (Proxmox VE + Ceph), Grafana/Prometheus observability stacks, E-Rate & CIPA compliance pipelines, local NVIDIA GPU log classification, and AWS cost optimization."
     liveUrl: "https://friesconsulting.services"
@@ -851,6 +911,7 @@ projects:
     name: "davidfries.dev Real-Data 3D Storm Lab & Edge Site"
     role: "Personal Engineering Showcase"
     status: "Live · Interactive"
+    category: "Personal Showcase"
     summary: "This site: a dark/light telemetry showcase featuring real historical May 9, 2023 Longmont 2\"+ Hail Storm KFTG radar data in 3D WebGL2, an interactive AWS infrastructure blueprint, and B2 + Cloudflare Worker delivery."
     description: "Pre-rendered React 18 + Vite + TypeScript SPA with cached historical NEXRAD reflectivity & velocity data, Three.js custom GLSL weather shaders, Schema.org JSON-LD, and edge Accept: text/markdown negotiation."
     liveUrl: "/lab/#longmont-hail"
@@ -892,9 +953,9 @@ achievements:
 
 techMatrix:
   - category: "Languages, Graphics & WASM"
-    items: ["TypeScript", "Python", "Go", "WebGL2 / GLSL", "WebAssembly (WASM)", "React", "Three.js", "Node.js", "Express (ExpressZodAPI / Zodios)", "Deno", "Flask", "Vue.js", "PowerShell", "Bash", "SQL"]
+    items: ["TypeScript", "Python", "Go", "WebGL2 / GLSL", "WebAssembly (WASM)", "React", "Next.js 15", "Three.js", "Node.js", "Express (ExpressZodAPI / Zodios)", "Hono", "Tailwind CSS v4", "Apache ECharts / Recharts", "Deno", "Flask", "Vue.js", "PowerShell", "Bash", "SQL"]
   - category: "AWS & Infrastructure as Code"
-    items: ["AWS (ECS Fargate, EC2, EKS, RDS, S3, SQS, Lambda, CloudFront, Route53, WAF, ECR, IAM, Step Functions, VPC)", "Pulumi (Automation API & Dynamic Providers)", "Terraform", "GCP", "Azure", "DigitalOcean", "Cloudflare Workers", "Backblaze B2"]
+    items: ["AWS (ECS Fargate, EC2, EKS, RDS, S3, SQS, Lambda, CloudFront, Route53, WAF, ECR, IAM, Step Functions, VPC)", "Pulumi (Automation API & Dynamic Providers)", "Terraform", "OpenTofu / HCL", "AWS SigV4 (Web Crypto)", "GCP", "Azure", "DigitalOcean", "Cloudflare Workers", "Cloudflare D1 / KV / R2", "Cloudflare Agents SDK", "Backblaze B2"]
   - category: "Containers, Linux & Bare-Metal"
     items: ["Kubernetes (Bare-Metal, EKS, GKE)", "Docker", "Proxmox VE", "Ceph", "Flatcar Linux", "Ubuntu Server", "Systemd", "GoWatchdog", "Active Directory", "Windows Server"]
   - category: "Networking & SDN"
@@ -902,7 +963,7 @@ techMatrix:
   - category: "Observability & Visualization"
     items: ["Grafana (Cloud & OSS)", "Prometheus", "Thanos", "Loki", "AWS CloudWatch", "InfluxDB", "Telegraf", "Canvas2D & SVG Architecture"]
   - category: "CI/CD & Data Stores"
-    items: ["GitHub Actions (OIDC)", "GitLab CI/CD", "PostgreSQL", "EdgeDB", "MSSQL", "Ollama / Local NVIDIA GPU"]
+    items: ["MCP (Model Context Protocol)", "OAuth 2.1 / PKCE / CIMD", "GitHub Actions (OIDC)", "GitLab CI/CD", "PostgreSQL", "Prisma 7", "Redis", "EdgeDB", "MSSQL", "Ollama / Local NVIDIA GPU"]
 
 aiCrawlers:
   - "GPTBot"

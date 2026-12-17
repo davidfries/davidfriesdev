@@ -170,6 +170,16 @@ export function Layout({ children }: LayoutProps) {
               <div className="footer-heading">Artifacts & Edge Stack</div>
               <ul className="footer-links">
                 <li>
+                  <a href="https://frazil.dev" target="_blank" rel="noopener noreferrer">
+                    Frazil (frazil.dev)
+                  </a>
+                </li>
+                <li>
+                  <a href="https://billtrak.io" target="_blank" rel="noopener noreferrer">
+                    BillTrak 3.0 (billtrak.io)
+                  </a>
+                </li>
+                <li>
                   <a href={person.resumePath} target="_blank" rel="noopener noreferrer">
                     Resume PDF
                   </a>

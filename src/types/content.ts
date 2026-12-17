@@ -117,12 +117,20 @@ export interface ProjectItem {
   name: string;
   role: string;
   status: string;
+  featured?: boolean;
+  category?: string;
+  tagline?: string;
   summary: string;
   description: string;
+  philosophy?: string;
+  architecture?: string;
+  metrics?: string[];
   repoUrl?: string;
   repoLabel?: string;
   liveUrl?: string;
   liveLabel?: string;
+  secondaryUrl?: string;
+  secondaryLabel?: string;
   badges: string[];
   highlights: string[];
 }
